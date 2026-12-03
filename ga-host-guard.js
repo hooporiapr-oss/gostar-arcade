@@ -2,9 +2,9 @@
    GOSTAR ARCADE — pre-launch guard for gostararcade.com
    Loaded first on the two pages that register a device (sign-in and the old
    coach view). On gostararcade.com / www.gostararcade.com, before launch, it
-   stops the page before any sign-in code runs and shows a "coming soon" card
-   with a plain link back to cognogym.com — so no access code is checked and no
-   licensed device slot is used there yet. Every other address (cognogym.com,
+   stops the page before any sign-in code runs and shows a branded "coming soon"
+   card (no outside links) — so no access code is checked and no
+   licensed device slot is used there yet. Every other address (the old domain,
    the onrender.com addresses, previews) is untouched.
    Not a redirect: nothing is sent to the browser as a 301/302.
    At launch: set LAUNCHED = true (or remove this file and its <script> tag).
@@ -16,8 +16,8 @@
 
   var en = false; try { en = localStorage.getItem('rs-lang') === 'en' } catch (e) {}
   var t = en
-    ? { h: 'Coming soon', p: 'Gostar Arcade is getting ready. Keep playing at', b: 'Go to cognogym.com' }
-    : { h: 'Muy pronto', p: 'Gostar Arcade se está preparando. Sigue jugando en', b: 'Ir a cognogym.com' };
+    ? { h: 'Coming soon', p: 'New games are on the way. See you soon.' }
+    : { h: 'Muy pronto', p: 'Nuevos juegos en camino. Nos vemos pronto.' };
 
   try { window.stop(); } catch (e) {}          // the rest of the page (and its sign-in script) never loads
   var page =
@@ -29,10 +29,9 @@
     '.w b{display:block;color:#FF2D9B}.w i{display:block;color:#00DFFF;font-style:italic}' +
     'h1{font-size:22px;margin:28px 0 8px;color:#FFD734;letter-spacing:3px;text-transform:uppercase}' +
     'p{max-width:420px;color:#c9cdea;font-size:17px;line-height:1.5;margin:0 0 24px}' +
-    'a{display:inline-block;padding:14px 26px;border-radius:999px;background:#FF2D9B;color:#fff;font-weight:800;text-decoration:none;letter-spacing:1px}' +
     '.s{margin-top:28px;font-size:12px;color:#7d83ad;letter-spacing:2px}</style></head>' +
     '<body><main><div class="w"><b>GOSTAR</b><i>ARCADE</i></div><h1>' + t.h + '</h1>' +
-    '<p>' + t.p + ' cognogym.com.</p><a href="https://cognogym.com/">' + t.b + '</a>' +
+    '<p>' + t.p + '</p>' +
     '<div class="s">PLAY. CHALLENGE. REPEAT.</div></main></body>';
   function show() { document.documentElement.innerHTML = page; }
   if (document.readyState === 'loading') { show(); document.addEventListener('DOMContentLoaded', show); } else show();
