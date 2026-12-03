@@ -168,3 +168,11 @@ test('nickname mode: an alias is offered and used when no name is typed; boards 
   assert.match(j, /ph:'Apodo o nombre'/); assert.match(j, /ph:'Nickname or name'/);
   assert.ok(!/obligatorio|required\)/.test(j.replace(/\/\*[\s\S]*?\*\//g, '')), 'no field says a real name is required');
 });
+
+test('Swipe It shared library: one source rebuilds both brands byte-for-byte', () => {
+  const fs = require('fs'), path = require('path');
+  const lib = require(path.join(__dirname, '..', 'shared', 'swipe-it', 'build.js'));
+  assert.match(lib.version, /^\d+\.\d+\.\d+$/);
+  assert.equal(lib.build('gostar-arcade'), fs.readFileSync(path.join(__dirname, '..', 'vr-swipe-it.html'), 'utf8'));
+  assert.equal(lib.build('reaction-velocity'), fs.readFileSync(path.join(__dirname, '..', 'shared', 'swipe-it', 'reference', 'reaction-velocity.vr-swipe-it.html'), 'utf8'));
+});

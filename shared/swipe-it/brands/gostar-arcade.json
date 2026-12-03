@@ -1,0 +1,11 @@
+{
+  "brand": "Gostar Arcade",
+  "output": "vr-swipe-it.html",
+  "title": "Swipe It · Gostar Arcade",
+  "gymName": "Gostar Arcade",
+  "tapTest": "Tempo BPM",
+  "hubEn": "← LOBBY",
+  "hubEs": "← INICIO",
+  "instPreset": "",
+  "flags": { "arcadeHead": true, "comfort": false, "institutional": false }
+}

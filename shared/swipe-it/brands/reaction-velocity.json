@@ -1,0 +1,11 @@
+{
+  "brand": "Reaction Velocity",
+  "output": "vr-swipe-it.html",
+  "title": "Swipe It | Reaction Velocity",
+  "gymName": "Cognitivo Gym",
+  "tapTest": "Ritnome BPM",
+  "hubEn": "← THE HUB",
+  "hubEs": "← EL HUB",
+  "instPreset": "if(MOVIL.inst)return 60; /* institutional senior preset: 60 BPM, adjustable */ ",
+  "flags": { "arcadeHead": false, "comfort": true, "institutional": true }
+}
