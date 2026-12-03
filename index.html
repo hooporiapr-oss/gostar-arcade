@@ -84,6 +84,8 @@ if (sessionStorage.getItem('dynamic-memory-gate-pass') === '1') {
 }
 
 var checking = false;
+// Sign-in messages follow the language picked on this device (Spanish unless English was chosen), like the games.
+function M(en, es){ try { if (localStorage.getItem('rs-lang') === 'en') return en } catch(e){} return es }
 
 function tryEnter(){
   if (checking) return;
@@ -94,7 +96,7 @@ function tryEnter(){
   checking = true;
   $('gate-btn').disabled = true;
   $('gate-err').style.color = '';
-  $('gate-err').textContent = 'Checking…';
+  $('gate-err').textContent = M('Checking…', 'Verificando…');
 
   fetch(SUPABASE_URL + '/rest/v1/rpc/check_access', {
     method: 'POST',
@@ -115,16 +117,18 @@ function tryEnter(){
       // code that is real but out of device slots would send someone
       // hunting for a typo that is not there.
       if (lic && lic.reason === 'devices'){
-        return reject('This code is already in use on ' + (lic.max_devices || 5) +
-                      ' devices. Ask your administrator to reset it.');
+        return reject(M('This code is already in use on ' + (lic.max_devices || 5) +
+                      ' devices. Ask your administrator to reset it.',
+                      'Este código ya está en uso en ' + (lic.max_devices || 5) +
+                      ' dispositivos. Pide a tu administrador que lo reinicie.'));
       }
       if (lic && lic.reason === 'expired'){
-        return reject('This access has expired — contact your administrator to renew.');
+        return reject(M('This access has expired — contact your administrator to renew.', 'Este acceso venció — comunícate con tu administrador para renovarlo.'));
       }
       if (lic && lic.reason === 'revoked'){
-        return reject('This code is no longer active.');
+        return reject(M('This code is no longer active.', 'Este código ya no está activo.'));
       }
-      return reject('Invalid code — check with your administrator');
+      return reject(M('Invalid code — check with your administrator', 'Código no válido — verifica con tu administrador'));
     }
 
     var code = input.toUpperCase();
@@ -180,7 +184,7 @@ function tryEnter(){
     // A network or server failure is a different problem from a bad
     // code, and saying so saves someone hunting for a typo that
     // isn't there.
-    reject('Connection problem — please try again');
+    reject(M('Connection problem — please try again', 'Problema de conexión — inténtalo de nuevo'));
   });
 }
 

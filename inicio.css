@@ -2,7 +2,7 @@
    START SCREENS — Reactific's start screen, shared by every game
    (Reaction Speed, Reactific, The Fortress, Swipe It). Every rule is
    scoped to .rx-intro, the start-screen container (#screen-intro or
-   #intro), so nothing else on a page changes. Same file in reaction-velocity and cognitivo-gym-paradiso.
+   #intro), so nothing else on a page changes. Same file in reaction-velocity and gostar-arcade.
    Each game has its own color (the same as in the Coach View):
      Reaction Speed gold · Reactific green · The Fortress purple · Swipe It red · Memorojo orchid
    set by a class on the container (rx-rs, rx-rf, rx-ft, rx-sw, rx-mr).

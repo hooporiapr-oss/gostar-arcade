@@ -9,25 +9,30 @@
 <link rel="icon" type="image/svg+xml" href="brand/favicon.svg">
 <style>html,body{margin:0;height:100%;background:#0B0F2A;color:#fff;font-family:system-ui,Arial,sans-serif;display:grid;place-items:center}
 img{width:min(70vw,300px)}p{color:#FFD734;font-weight:900;letter-spacing:.25em;font-size:.8rem;text-align:center}</style>
+<script src="domain-move.js"></script>
 <script>
-/* Receives this device's saved data from the old address (see domain-move.js) and continues on the
-   same page here. Nothing is sent anywhere: the data travels in the #fragment, which browsers never
-   send to servers, and it is removed from the address bar before anything else happens. */
+/* Receives this device's game data from the old address (see domain-move.js and sql/ga-move.sql).
+   The link carries only a one-time token, removed from the address bar immediately. The token is traded
+   once for the data; an unknown, used or expired token simply imports nothing. */
 (function () {
   'use strict';
-  var h = location.hash.slice(1); var p = {};
+  var C = window.GA_MOVE_CONFIG || {};
+  var h = location.hash.slice(1), p = {};
   h.split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) p[kv.slice(0, i)] = kv.slice(i + 1); });
   try { history.replaceState(null, '', location.pathname); } catch (e) {}
   var to = '/index.html';
   try { var t = decodeURIComponent(p.to || ''); if (/^\/[\w.\-\/]*(\?[\w=&%.\-]*)?$/.test(t) && t.indexOf('//') !== 0) to = t; } catch (e) {}
-  var ok = false;
-  try {
-    var json = decodeURIComponent(escape(atob(String(p.d || '').replace(/-/g, '+').replace(/_/g, '/'))));
-    var pack = JSON.parse(json);
-    var fresh = pack && pack.v === 1 && Math.abs(Date.now() - pack.t) < 5 * 60 * 1000;   // a link older than 5 minutes is ignored
-    if (fresh) {
-      var L = pack.l || {}, S = pack.s || {};
+  function go() { location.replace(to); }
+  if (!/^[0-9a-f]{48}$/.test(p.t || '') || !C.db) return go();
+  fetch(C.db + '/rest/v1/rpc/ga_move_take', {
+    method: 'POST',
+    headers: { apikey: C.key, Authorization: 'Bearer ' + C.key, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_token: p.t })
+  }).then(function (r) { return r.ok ? r.json() : null; }).then(function (pack) {
+    var L = pack && pack.v === 2 && pack.l;
+    if (L && typeof L === 'object') {
       Object.keys(L).forEach(function (k) {
+        if (typeof L[k] !== 'string') return;
         var have = localStorage.getItem(k);
         if (k === 'ga-records-v1' && have) {               // keep whichever record has more play behind it
           try { if ((JSON.parse(L[k]).total || 0) > (JSON.parse(have).total || 0)) localStorage.setItem(k, L[k]); } catch (e) {}
@@ -35,12 +40,11 @@ img{width:min(70vw,300px)}p{color:#FFD734;font-weight:900;letter-spacing:.25em;f
           localStorage.setItem(k, L[k]);                   // never overwrite what this address already has
         }
       });
-      Object.keys(S).forEach(function (k) { if (sessionStorage.getItem(k) === null) sessionStorage.setItem(k, S[k]); });
       localStorage.setItem('ga-moved', String(Date.now()));
-      ok = true;
     }
-  } catch (e) {}
-  location.replace(to + (ok ? '' : ''));
+    go();
+  }).catch(go);
+  setTimeout(go, 6000);                                    // never get stuck here
 })();
 </script>
 </head>

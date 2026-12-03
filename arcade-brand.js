@@ -62,6 +62,31 @@
     icon('apple-touch-icon', 'brand/png/apple-touch-icon.png', null, '180x180');
     header();
   }
+  /* Language guard: a few labels in older game code ignore the chosen language. Only these exact labels are
+     swapped, wherever and whenever a game writes them; nothing else on the page is touched. */
+  var FIX = { es: { 'Score': 'Puntos', 'SCORE': 'PUNTOS', 'Best': 'Récord', 'BEST': 'RÉCORD', 'Left': 'Quedan', 'LEFT': 'QUEDAN',
+                    '▶ START': '▶ EMPEZAR', '← BACK': '← ATRÁS', '← Back': '← Atrás', 'Level': 'Nivel', 'LEVEL': 'NIVEL',
+                    'Streak': 'Racha', 'STREAK': 'RACHA', 'Sequence': 'Secuencia', 'SEQUENCE': 'SECUENCIA', 'Pattern': 'Patrón', 'PATTERN': 'PATRÓN',
+                    'Timer': 'Tiempo', 'TIMER': 'TIEMPO', '← HOME': '← INICIO', 'SETTINGS': 'AJUSTES', "LET'S GO": '¡VAMOS!', 'HOW TO PLAY': 'CÓMO JUGAR',
+                    'PREVIEW': 'VISTA PREVIA', 'Play again': 'Jugar otra vez', 'Next Player': 'Siguiente jugador' } };
+  FIX.en = {}; Object.keys(FIX.es).forEach(function (k) { FIX.en[FIX.es[k]] = k; });
+  function fixText(root) {
+    var map = FIX[lang]; if (!root) return;
+    var w = d.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      var t = n.nodeValue, k = t.trim();
+      if (k && Object.prototype.hasOwnProperty.call(map, k)) n.nodeValue = t.replace(k, map[k]);
+    }
+  }
+  function guard() {
+    fixText(d.body);
+    if (window.MutationObserver) new MutationObserver(function (ms) {
+      try { lang = localStorage.getItem('rs-lang') === 'en' ? 'en' : 'es'; } catch (e) {}
+      ms.forEach(function (m) { if (m.type === 'characterData') fixText(m.target.parentNode); else m.addedNodes.forEach(function (x) { fixText(x.nodeType === 3 ? x.parentNode : x); }); });
+    }).observe(d.body, { subtree: true, childList: true, characterData: true });
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', guard); else guard();
+
   if (d.body) loader(); else d.addEventListener('DOMContentLoaded', loader);
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', ready); else ready();
   if (d.readyState === 'complete') hide(); else addEventListener('load', function () { header(); hide(); });

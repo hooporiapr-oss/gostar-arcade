@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════════════════════════
    REACTION SPEED (built as Home Base) and SWIPE IT — what they share.
-   Same file in reaction-velocity and cognitivo-gym-paradiso.
+   Same file in reaction-velocity and gostar-arcade.
 
    Ways in:
      • a Reaction Velocity code (vreaction.com sign-in) or a Gostar Arcade

@@ -12,7 +12,7 @@
    "New player" (on the hub, and in each game) asks again with the box
    unticked — in the game itself, or (from the hub) when the next game opens.
 
-   Same file in cognitivo-gym-paradiso and reaction-velocity. Each page
+   Same file in gostar-arcade and reaction-velocity. Each page
    sets window.JUGADOR before loading it:
      modo      'hub' or 'juego'
      hub       the hub page to go back to
@@ -38,11 +38,13 @@
   /* the words, in the games' language (Spanish unless EN was chosen) */
   var W = {
     es: { title:'¿Quién juega?', every:'Todos los juegos usarán este nombre', same:'Mismo jugador: ', choose:'Escoge un jugador',
-          or:'— o un jugador nuevo —', ph:'Nombre (obligatorio)', ph2:'Apellido o inicial (opcional)', errBoth:'Escoge un jugador o escribe un nombre nuevo',
-          errName:'Escribe el nombre del jugador', cont:'Continuar →', newp:'Nuevo jugador' },
+          or:'— o un jugador nuevo —', ph:'Apodo o nombre', ph2:'Inicial (opcional)', errBoth:'Escoge un jugador o escribe un nombre nuevo',
+          errName:'Escribe el nombre del jugador', cont:'Continuar →', newp:'Nuevo jugador',
+          nick:'Usar apodo', nickHint:'Sin nombre real: un apodo basta', reroll:'Otro apodo' },
     en: { title:'Who’s playing?', every:'Every game will use this name', same:'Same player: ', choose:'Choose a player',
-          or:'— or a new player —', ph:'First name (required)', ph2:'Last name or initial (optional)', errBoth:'Choose a player or type a new name',
-          errName:'Type the player’s first name', cont:'Continue →', newp:'New player' }
+          or:'— or a new player —', ph:'Nickname or name', ph2:'Initial (optional)', errBoth:'Choose a player or type a new name',
+          errName:'Type the player’s first name', cont:'Continue →', newp:'New player',
+          nick:'Use nickname', nickHint:'No real name needed: a nickname is enough', reroll:'Another nickname' }
   };
   function L(k){ var l = 'es'; try { if (localStorage.getItem('rs-lang') === 'en') l = 'en' } catch(e){} return W[l][k] }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') }
@@ -116,6 +118,10 @@
     '#jg-caja select.jg-lista option{background:#0b1420;color:#fff}' +
     '#jg-caja .jg-o{color:#8fb3c8;font-size:.75rem;letter-spacing:.08em;margin:2px 0 8px}' +
     '#jg-caja .jg-err{color:#ff8a8a;font-size:.82rem;min-height:1.1em;margin:-4px 0 8px}' +
+    '#jg-caja .jg-nick{display:flex;align-items:center;gap:8px;margin:0 0 6px;padding:8px 8px 8px 14px;border-radius:14px;background:rgba(255,45,155,.1);border:1.5px dashed rgba(255,45,155,.5)}' +
+    '#jg-caja .jg-alias{flex:1;text-align:left;font-weight:900;font-size:1.05rem;color:#FFD734}' +
+    '#jg-caja button.jg-mini{width:auto;height:40px;padding:0 12px;border-radius:12px;font-size:.8rem;background:rgba(255,255,255,.1);color:#fff}' +
+    '#jg-caja button.jg-use{background:#FF2D9B;color:#fff}' +
     '#jg-chip{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9000;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(0,10,20,.85);border:1.5px solid rgba(0,229,255,.45);color:#fff;font:800 .85rem Arial,sans-serif;white-space:nowrap;max-width:calc(100% - 24px)}' +
     '#jg-chip span{overflow:hidden;text-overflow:ellipsis}' +
     '#jg-chip button{border:none;border-radius:999px;padding:7px 12px;background:#00e5ff;color:#031018;font:900 .72rem Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}' +
@@ -123,6 +129,18 @@
     '.jg-como a{color:#00e5ff;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}' +
     '.jg-escuela{display:block;margin:-4px auto 8px;color:#9fd8e6;font:800 .8rem Arial,sans-serif;letter-spacing:.03em;text-align:center}';
   document.head.appendChild(css);
+
+  /* NICKNAME MODE — children never have to give a real name. A generated alias such as "Astro 27"
+     is offered; leaving the name empty uses it. Aliases are ordinary player names to the boards,
+     Coach View and the class list, so existing accounts and history work exactly as before. */
+  var APODOS = ['Astro', 'Nova', 'Pixel', 'Turbo', 'Cometa', 'Rayo', 'Neon', 'Orbita', 'Vortex', 'Quasar', 'Zeta', 'Flash', 'Delta', 'Eco', 'Fenix', 'Lumen'];
+  function apodo(){
+    for (var i = 0; i < 20; i++) {
+      var a = APODOS[Math.floor(Math.random() * APODOS.length)] + ' ' + (10 + Math.floor(Math.random() * 90));
+      if (!jugadores || jugadores.map(function(x){ return x.toLowerCase() }).indexOf(a.toLowerCase()) === -1) return a;
+    }
+    return 'Astro ' + Date.now() % 1000;
+  }
 
   function grupo(){
     return [escuela, categoria].filter(Boolean).join(' · ');
@@ -150,15 +168,25 @@
       '<div class="jg-o" id="jg-o" style="display:none">' + L('or') + '</div>' +
       '<input class="jg-nom" id="jg-nom" maxlength="14" autocomplete="off" placeholder="' + L('ph') + '">' +
       '<input class="jg-nom" id="jg-ape" maxlength="12" autocomplete="off" placeholder="' + L('ph2') + '" style="margin-top:8px">' +
+      '<div class="jg-nick" id="jg-nick"><span class="jg-alias" id="jg-alias"></span>' +
+      '<button type="button" class="jg-mini" id="jg-re" aria-label="' + L('reroll') + '" title="' + L('reroll') + '">🎲</button>' +
+      '<button type="button" class="jg-mini jg-use" id="jg-use">' + L('nick') + '</button></div>' +
+      '<div class="jg-o">' + L('nickHint') + '</div>' +
       '<div class="jg-err" id="jg-err"></div>' +
       '<button type="button" id="jg-ok">' + L('cont') + '</button></div>';
     document.body.appendChild(capa);
     var mismo = document.getElementById('jg-mismo'), campo = document.getElementById('jg-nom');
     var sel = document.getElementById('jg-lista'), o = document.getElementById('jg-o'), hayLista = false;
     var ape = document.getElementById('jg-ape');    // last name or initial: optional
+    var nick = document.getElementById('jg-nick'), alias = apodo();
+    function showAlias(){ document.getElementById('jg-alias').textContent = alias }
+    showAlias();
+    document.getElementById('jg-re').addEventListener('click', function(){ alias = apodo(); showAlias() });
+    document.getElementById('jg-use').addEventListener('click', function(){ campo.value = alias; ape.value = ''; sel.value = ''; seguir() });
     function ver(){
       var otro = !(mismo && mismo.checked);
       campo.style.display = ape.style.display = otro ? 'block' : 'none';
+      nick.style.display = otro ? 'flex' : 'none';
       sel.style.display = o.style.display = (otro && hayLista) ? 'block' : 'none';
       if (otro && !hayLista) campo.focus();
     }
@@ -178,6 +206,8 @@
       else {
         // the first name (one word) is required; the last name or an initial is optional — "Ana", "Ana R", "Ana Rivera"
         var pri = campo.value.trim().split(/\s+/)[0] || '', ap = ape.value.trim().replace(/\s+/g, ' ');
+        if (campo.value.trim() === alias) { pri = alias; ap = '' }            // the alias keeps its number
+        if (!pri && !ap) { pri = alias }                                      // nothing typed: the alias is used
         if (/^[a-zà-ÿ]$/i.test(ap)) ap = ap.toUpperCase();
         var n = (pri + (ap ? ' ' + ap : '')).slice(0, 20);
         if (!pri) { document.getElementById('jg-err').textContent = hayLista ? L('errBoth') : L('errName'); campo.focus(); return }

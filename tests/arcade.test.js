@@ -109,27 +109,62 @@ test('every game page loads the brand layer and the domain move; the move is off
   for (const f of ['index.html', 'dynamic-hub.html']) assert.match(read(f), /<script src="domain-move\.js"><\/script>/);
 });
 
-test('move page: accepts only fresh data, never overwrites, only continues to a page on this site', () => {
+test('domain move v2: only a one-time token travels; game data only, never the session or access code', async () => {
+  const src = read('domain-move.js');
+  assert.match(src, /active: false,/);
+  const ls = { 'gostar-device-id': 'd-1', 'gym-player': 'Astro 27', 'ga-records-v1': '{"total":3}', 'rs-lang': 'en', 'rct-token': 'secret', 'rv-beat': '90', 'other': 'x' };
+  const ss = { 'dynamic-memory-gate-pass': '1', 'hoop-license': 'CODE-123' };
+  const mk = (o) => ({ get length() { return Object.keys(o).length }, key: (i) => Object.keys(o)[i], getItem: (k) => (k in o ? o[k] : null), setItem: (k, v) => { o[k] = String(v) } });
+  let sent = null, went = null;
+  const win = { GA_MOVE: { active: true, oldHosts: ['old.test'], newOrigin: 'https://new.test', db: 'https://db.test', key: 'k' } };
+  const fetch = (u, o) => { sent = { u, body: JSON.parse(o.body) }; return Promise.resolve({ ok: true, json: () => Promise.resolve('ab'.repeat(24)) }) };
+  const doc = { documentElement: { style: {} } };
+  new Function('window', 'location', 'localStorage', 'sessionStorage', 'fetch', 'document', 'setTimeout', 'clearTimeout', src)(
+    win, { hostname: 'old.test', search: '', pathname: '/vr-zona.html', replace: (u) => { went = u } }, mk(ls), mk(ss), fetch, doc, () => 0, () => {});
+  await new Promise((r) => setImmediate(r));
+  assert.ok(sent.u.endsWith('/rest/v1/rpc/ga_move_put'));
+  const keys = Object.keys(sent.body.p_payload.l).sort();
+  assert.deepEqual(keys, ['ga-records-v1', 'gostar-device-id', 'gym-player', 'rs-lang', 'rv-beat'], 'game data only');
+  assert.ok(!JSON.stringify(sent.body).includes('CODE-123') && !JSON.stringify(sent.body).includes('secret'), 'no session, code or token keys');
+  assert.equal(went, 'https://new.test/move.html#t=' + 'ab'.repeat(24) + '&to=' + encodeURIComponent('/vr-zona.html'));
+  assert.ok(!/[?#].*(d-1|Astro|records)/.test(went), 'no data in the link');
+});
+
+test('move page v2: trades the token once; invalid, used or expired tokens import nothing; never leaves the site', async () => {
   const html = read('move.html');
-  const code = html.slice(html.indexOf('(function () {'), html.lastIndexOf('})();') + 5);
-  function run(hash, existing = {}) {
-    const ls = Object.assign({}, existing), ss = {}; let went = null;
-    const mk = (o) => ({ getItem: (k) => (k in o ? o[k] : null), setItem: (k, v) => { o[k] = String(v) } });
-    const loc = { hash, pathname: '/move.html', replace: (u) => { went = u } };
-    new Function('location', 'localStorage', 'sessionStorage', 'history', 'atob', 'escape', code)(loc, mk(ls), mk(ss), { replaceState() {} }, (b) => Buffer.from(b, 'base64').toString('binary'), escape);
-    return { ls, ss, went };
+  const code = html.slice(html.lastIndexOf('(function () {'), html.lastIndexOf('})();') + 5);
+  async function run(hash, answer, existing = {}) {
+    const ls = Object.assign({}, existing); let went = null, asked = null;
+    const store = { getItem: (k) => (k in ls ? ls[k] : null), setItem: (k, v) => { ls[k] = String(v) } };
+    const fetch = (u, o) => { asked = JSON.parse(o.body); return Promise.resolve({ ok: true, json: () => Promise.resolve(answer) }) };
+    new Function('window', 'location', 'localStorage', 'history', 'fetch', 'setTimeout', code)(
+      { GA_MOVE_CONFIG: { db: 'https://db.test', key: 'k' } }, { hash, pathname: '/move.html', replace: (u) => { went = went || u } }, store, { replaceState() {} }, fetch, () => 0);
+    await new Promise((r) => setImmediate(r)); await new Promise((r) => setImmediate(r));
+    return { ls, went, asked };
   }
-  const enc = (o) => Buffer.from(unescape(encodeURIComponent(JSON.stringify(o))), 'binary').toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  const pack = { v: 1, t: Date.now(), l: { 'gostar-device-id': 'd-old', 'gym-player': 'Prueba', 'ga-records-v1': '{"total":9}' }, s: { 'dynamic-memory-gate-pass': '1' } };
-  let r = run('#d=' + enc(pack) + '&to=' + encodeURIComponent('/dynamic-hub.html'));
-  assert.equal(r.ls['gostar-device-id'], 'd-old'); assert.equal(r.ss['dynamic-memory-gate-pass'], '1'); assert.equal(r.went, '/dynamic-hub.html');
-  r = run('#d=' + enc(pack) + '&to=x', { 'gostar-device-id': 'd-new', 'ga-records-v1': '{"total":20}' });
-  assert.equal(r.ls['gostar-device-id'], 'd-new', 'an existing device id is never replaced');
-  assert.equal(r.ls['ga-records-v1'], '{"total":20}', 'the record with more play wins');
-  r = run('#d=' + enc(Object.assign({}, pack, { t: Date.now() - 10 * 60 * 1000 })) + '&to=' + encodeURIComponent('/vr-zona.html'));
-  assert.equal(r.ls['gostar-device-id'], undefined, 'stale links are ignored');
-  r = run('#d=' + enc(pack) + '&to=' + encodeURIComponent('https://evil.example/x'));
-  assert.equal(r.went, '/index.html', 'never continues to another site');
-  r = run('#d=' + enc(pack) + '&to=' + encodeURIComponent('//evil.example/x'));
+  const T = 'c'.repeat(48);
+  let r = await run('#t=' + T + '&to=' + encodeURIComponent('/vr-zona.html'), { v: 2, l: { 'gostar-device-id': 'd-1', 'gym-player': 'Astro 27' } });
+  assert.equal(r.asked.p_token, T); assert.equal(r.ls['gostar-device-id'], 'd-1'); assert.equal(r.went, '/vr-zona.html');
+  r = await run('#t=' + T + '&to=x', null);                                   // used / expired / unknown: database answers null
+  assert.equal(r.ls['gostar-device-id'], undefined); assert.equal(r.went, '/index.html');
+  r = await run('#t=not-a-token&to=' + encodeURIComponent('/vr-zona.html'), { v: 2, l: { 'gostar-device-id': 'x' } });
+  assert.equal(r.asked, null, 'a malformed token never reaches the database'); assert.equal(r.ls['gostar-device-id'], undefined);
+  r = await run('#t=' + T + '&to=x', { v: 2, l: { 'gostar-device-id': 'd-old', 'ga-records-v1': '{"total":1}' } }, { 'gostar-device-id': 'd-new', 'ga-records-v1': '{"total":5}' });
+  assert.equal(r.ls['gostar-device-id'], 'd-new'); assert.equal(r.ls['ga-records-v1'], '{"total":5}');
+  r = await run('#t=' + T + '&to=' + encodeURIComponent('//evil.example/x'), null);
   assert.equal(r.went, '/index.html');
+});
+
+test('SQL for move tokens: additive, hashed single-use tokens, 5-minute expiry, no direct table access', () => {
+  const sql = read('sql/ga-move.sql');
+  assert.match(sql, /enable row level security/); assert.match(sql, /digest\(t, 'sha256'\)/);
+  assert.match(sql, /interval '5 minutes'/); assert.match(sql, /payload = null/); assert.match(sql, /NOT APPLIED/);
+  assert.ok(!/drop table(?! if exists public\.ga_moves)/i.test(sql.split('-- Rollback')[0]), 'nothing existing is dropped');
+});
+
+test('nickname mode: an alias is offered and used when no name is typed; boards keep plain player names', () => {
+  const j = read('jugador.js');
+  assert.match(j, /function apodo\(\)/); assert.match(j, /if \(!pri && !ap\) \{ pri = alias \}/);
+  assert.match(j, /ph:'Apodo o nombre'/); assert.match(j, /ph:'Nickname or name'/);
+  assert.ok(!/obligatorio|required\)/.test(j.replace(/\/\*[\s\S]*?\*\//g, '')), 'no field says a real name is required');
 });

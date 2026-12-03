@@ -7,7 +7,7 @@
    The games keep writing their own (English) words; this file turns the
    start screen's words into Spanish as they appear, and puts the English
    back when EN is chosen. Same file in reaction-velocity and
-   cognitivo-gym-paradiso.
+   gostar-arcade.
    ══════════════════════════════════════════════════════════════════ */
 (function(){
   'use strict';
