@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="arcade-records.js"></script>
+<link rel="icon" type="image/svg+xml" href="brand/gostar-arcade-mark.svg">
 <script>
 if (sessionStorage.getItem('dynamic-memory-gate-pass') !== '1') {
   window.location.replace('index.html');
@@ -8,7 +10,7 @@ if (sessionStorage.getItem('dynamic-memory-gate-pass') !== '1') {
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>THE FORTRESS | Cognitivo Gym</title>
+<title>The Fortress · Gostar Arcade</title>
 <style>
 /* the standings buttons are hidden on the kids' screens (no ranking in front of the group) — boards are for coaches */
 [hidden]{display:none !important}
@@ -139,7 +141,7 @@ html.plain #keySvg>*{display:none}   /* school codes: no court, same ball spots 
     <button class="box-lang-btn" data-lang="en">EN</button>
   </div>
   <div class="vrr-logo">THE <span>FORTRESS</span></div>
-  <div class="vrr-sub">Cognitivo Gym · The 2-1-2 Zone</div>
+  <div class="vrr-sub">Gostar Arcade · The 2-1-2 Zone</div>
   <div class="tempo-hint">Watch the chain light up inside the key — one ball per beat, at your speed — then repeat it back. Every round adds one more ball; one wrong tap ends the run.</div>
   <div class="speed-label">Chain speed</div>
   <div class="speed-row">
@@ -211,7 +213,7 @@ html.plain #keySvg>*{display:none}   /* school codes: no court, same ball spots 
   <a hidden class="box-open-btn" href="dynamic-memory-standings-gate.html?tab=fortress" style="max-width:280px;margin:6px auto 0;display:block;text-decoration:none;text-align:center;line-height:52px">🏆 THE STANDINGS</a>
   <button class="box-open-btn" id="endProgBtn" type="button" style="max-width:280px;display:block;margin:10px auto 0;border-color:rgba(168,85,247,.6);background:rgba(124,58,237,.12);color:#c9a3fa">📈 MY PROGRESS</button>
   <button class="next-player-btn" id="nextPlayerBtn">▶ NEXT PLAYER</button>
-  <a href="dynamic-hub.html" style="display:block;margin-top:16px;max-width:280px;margin-left:auto;margin-right:auto;text-decoration:none;text-align:center;padding:14px 24px;border-radius:100px;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;font-weight:900;letter-spacing:1px;font-size:.95rem">← THE HUB</a>
+  <a href="dynamic-hub.html" style="display:block;margin-top:16px;max-width:280px;margin-left:auto;margin-right:auto;text-decoration:none;text-align:center;padding:14px 24px;border-radius:100px;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;font-weight:900;letter-spacing:1px;font-size:.95rem">← LOBBY</a>
 </div>
 
 <script>
@@ -243,7 +245,7 @@ var LAYOUT=[
 
 var SB_URL='https://sdaphocueugzfvjovuxd.supabase.co';
 var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNkYXBob2N1ZXVnemZ2am92dXhkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2MjQyMDgsImV4cCI6MjA5OTIwMDIwOH0.pDAzf4P6dD9eNEBlnP95SdF5BI-R84-Rdc0vKzYcn7M';
-// Standings — the same shared table every other Dynamic Memory game
+// Standings — the same shared table every other Gostar Arcade game
 // now uses (game_key filters per tab), rather than a separate table.
 // That separate table only ever made sense for the old 4-quarter
 // breakdown shape; as one continuous run scored by level_achieved,
@@ -652,7 +654,7 @@ function pickBox(){
 function rsKey(n){return 'rv-rs-bpm:'+String(n||'').trim().toLowerCase()}       // Reaction Speed
 function freeKey(n){return 'rv-free-bpm:'+String(n||'').trim().toLowerCase()}   // the old tap game's Free Tap
 // RS_FIRST: 'new' on vreaction.com (hold-lift-tap Reaction Speed first, the old Free Tap as a fallback);
-// Cognitivo Gym (tablets) keeps the tap Reaction Speed, so its Free Tap comes first there.
+// Gostar Arcade (tablets) keeps the tap Reaction Speed, so its Free Tap comes first there.
 var RS_FIRST='classic';
 function savedFreeBPM(n){try{var a=localStorage.getItem(rsKey(n)),b=localStorage.getItem(freeKey(n));if(RS_FIRST==='classic'){var t=a;a=b;b=t}var v=parseInt(a,10);if(v>0)return v;v=parseInt(b,10);return isNaN(v)?0:v}catch(e){return 0}}
 var dbAsked={};

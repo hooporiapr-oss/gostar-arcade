@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Same game as vreaction.com (reaction-velocity repo), for Cognitivo Gym:
+<script src="arcade-records.js"></script>
+<link rel="icon" type="image/svg+xml" href="brand/gostar-arcade-mark.svg">
+<!-- Same game as vreaction.com (reaction-velocity repo), for Gostar Arcade:
      Paradiso's sign-in, its hub, and the same Reaction Velocity boards. -->
 <script>
 if (sessionStorage.getItem('ritnome-gate-pass') !== '1') {
@@ -10,7 +12,7 @@ if (sessionStorage.getItem('ritnome-gate-pass') !== '1') {
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>REACTIFIC | Cognitivo Gym</title>
+<title>Reactific · Gostar Arcade</title>
 <style>
 /* the standings buttons are hidden on the kids' screens (no ranking in front of the group) — boards are for coaches */
 [hidden]{display:none !important}
@@ -244,11 +246,11 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:Arial,sans-serif;co
     <button class="box-lang-btn" id="introLangEN" data-lang="en">EN</button>
   </div>
   <div class="vrr-logo">REACT<span>IFIC</span></div>
-  <div class="vrr-sub">Reaction Velocity · To The Beat of the Ritnome</div>
-  <div class="tempo-hint" id="tempoHint">Moving target, colors flash to the Ritnome — tap ONLY on RED. 10 reds.</div>
+  <div class="vrr-sub">Gostar Arcade · To Your Tempo</div>
+  <div class="tempo-hint" id="tempoHint">Moving target, colors flash to your tempo — tap ONLY on RED. 10 reds.</div>
   <div class="speed-label">Speed</div>
   <div class="speed-row" id="speedRow">
-    <a class="speed-btn free" id="goRS" href="vr-reaction-speed.html" style="display:none;text-decoration:none;line-height:50px">⚡ Play Ritnome BPM first</a>
+    <a class="speed-btn free" id="goRS" href="vr-reaction-speed.html" style="display:none;text-decoration:none;line-height:50px">⚡ Play Tempo BPM first</a>
     <label class="bpm-box locked" id="bpmBox"><button type="button" class="bpm-step" id="bpmDown" disabled aria-label="Slower">−</button><input id="bpmInput" type="number" inputmode="numeric" min="10" max="300" step="1" value="" placeholder="—" disabled aria-label="Speed in BPM"><button type="button" class="bpm-step" id="bpmUp" disabled aria-label="Faster">+</button><span>BPM</span><small id="bpmNote">your speed comes from Reaction Speed's Free Tap</small></label>
   </div>
   <button type="button" class="size-sw" id="sizeSw" aria-pressed="false">🎯 <span id="sizeTxt">Targets: normal</span></button>
@@ -258,7 +260,7 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:Arial,sans-serif;co
   <button class="box-open-btn" id="progBtn" type="button">📈 MY PROGRESS</button>
   <div class="best-line" id="bestLine"></div>
   <div class="game-switcher">
-    <a class="switcher-btn game-active" href="vr-reaction-speed.html">Ritnome<br>BPM</a>
+    <a class="switcher-btn game-active" href="vr-reaction-speed.html">Tempo</a>
     <span class="switcher-btn game-current">Reactific</span>
     <a class="switcher-btn game-active" href="vr-swipe-it.html">Swipe<br>It</a>
     <a class="switcher-btn game-active" href="vr-encadena.html">Enca<br>dena</a>
@@ -323,7 +325,7 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:Arial,sans-serif;co
   <button class="box-open-btn" id="endProgBtn" type="button" style="max-width:280px">📈 MY PROGRESS</button>
   <button class="next-player-btn" id="nextPlayerBtn">▶ NEXT PLAYER</button>
   <a href="vr-swipe-it.html" onclick="sessionStorage.setItem('db-carryover-name',currentPlayerName)" style="display:block;margin-top:16px;max-width:280px;margin-left:auto;margin-right:auto;text-decoration:none;text-align:center;padding:14px 24px;border-radius:100px;background:linear-gradient(135deg,#00D9A5,#FF6B35);color:#062018;font-weight:900;letter-spacing:1px;font-size:.95rem">▶ NEXT GAME</a>
-  <a href="dynamic-hub.html" id="endHubBtn" style="display:block;margin-top:12px;max-width:280px;margin-left:auto;margin-right:auto;text-decoration:none;text-align:center;padding:13px 24px;border-radius:100px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);color:#fff;font-weight:900;letter-spacing:1px;font-size:.95rem">← THE HUB</a>
+  <a href="dynamic-hub.html" id="endHubBtn" style="display:block;margin-top:12px;max-width:280px;margin-left:auto;margin-right:auto;text-decoration:none;text-align:center;padding:13px 24px;border-radius:100px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);color:#fff;font-weight:900;letter-spacing:1px;font-size:.95rem">← LOBBY</a>
 </div>
 
 <script>
@@ -702,19 +704,19 @@ function loadBestForTempo(){
   try{best=parseInt(localStorage.getItem(BEST_KEY)||'0',10)||0}catch(e){}
   try{bestAvgMs=parseInt(localStorage.getItem(BEST_KEY+'-ms')||'0',10)||0}catch(e){bestAvgMs=0}
   $('hBest').textContent=best;
-  $('bestLine').innerHTML=best>0?('Your best on the '+BEAT_BPM+' Ritnome: <b>'+best+'/'+TOTAL_REDS+'</b>'):'';
+  $('bestLine').innerHTML=best>0?('Your best at '+BEAT_BPM+' BPM: <b>'+best+'/'+TOTAL_REDS+'</b>'):'';
   var token=localStorage.getItem('rct-token');
   if(!token)return;
   fetch(API+'/api/scores/personal-best/'+GAME_ID,{headers:{'Authorization':'Bearer '+token}})
     .then(function(r){return r.json()}).then(function(d){
-      if(d&&d.score&&d.score<=TOTAL_REDS&&d.score>best){best=d.score;$('hBest').textContent=best;$('bestLine').innerHTML='Your best on the '+BEAT_BPM+' Ritnome: <b>'+best+'/'+TOTAL_REDS+'</b>'}
+      if(d&&d.score&&d.score<=TOTAL_REDS&&d.score>best){best=d.score;$('hBest').textContent=best;$('bestLine').innerHTML='Your best at '+BEAT_BPM+' BPM: <b>'+best+'/'+TOTAL_REDS+'</b>'}
     }).catch(function(){});
 }
 
 /* Fixed at 100 BPM — the tempo selector (80/100) is gone, this game
    is now single-speed by design. */
 var HINTS={
-  '100':'Moving target, colors flash to the Ritnome — tap ONLY on RED. 10 reds.'
+  '100':'Moving target, colors flash to your tempo — tap ONLY on RED. 10 reds.'
 };
 function refreshIntro(){
   $('tempoHint').textContent=(typeof SPEED!=='undefined'&&SPEED==='free')?HINT_FREE:(HINTS[tempo]||'');
@@ -764,7 +766,7 @@ function pickBox(){
 function rsKey(n){return 'rv-rs-bpm:'+String(n||'').trim().toLowerCase()}       // Reaction Speed
 function freeKey(n){return 'rv-free-bpm:'+String(n||'').trim().toLowerCase()}   // the old tap game's Free Tap
 // RS_FIRST: 'new' on vreaction.com (hold-lift-tap Reaction Speed first, the old Free Tap as a fallback);
-// Cognitivo Gym (tablets) keeps the tap Reaction Speed, so its Free Tap comes first there.
+// Gostar Arcade (tablets) keeps the tap Reaction Speed, so its Free Tap comes first there.
 var RS_FIRST='classic';
 function savedFreeBPM(n){try{var a=localStorage.getItem(rsKey(n)),b=localStorage.getItem(freeKey(n));if(RS_FIRST==='classic'){var t=a;a=b;b=t}var v=parseInt(a,10);if(v>0)return v;v=parseInt(b,10);return isNaN(v)?0:v}catch(e){return 0}}
 var dbAsked={};

@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="en" class="solo">
 <head>
-<!-- Same game as vreaction.com (reaction-velocity repo), for Cognitivo Gym:
+<script src="arcade-records.js"></script>
+<link rel="icon" type="image/svg+xml" href="brand/gostar-arcade-mark.svg">
+<!-- Same game as vreaction.com (reaction-velocity repo), for Gostar Arcade:
      Paradiso's sign-in, its hub, and the same Reaction Velocity boards. -->
 <script>
 if (sessionStorage.getItem('ritnome-gate-pass') !== '1') {
@@ -10,7 +12,7 @@ if (sessionStorage.getItem('ritnome-gate-pass') !== '1') {
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>RITNOME BPM | Cognitivo Gym</title>
+<title>Tempo · Gostar Arcade</title>
 <style>
 /* the standings buttons are hidden on the kids' screens (no ranking in front of the group) — boards are for coaches */
 [hidden]{display:none !important}
@@ -150,7 +152,7 @@ html.swiping,html.swiping body{touch-action:none}
 #screen-speed .sp-top{font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:#9fb3c8;margin-bottom:6px}
 #screen-speed .sp-sub{font-size:.85rem;color:#cbd5e1;margin-top:8px}
 #screen-speed .sp-go{margin-top:30px;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:#9fb3c8}
-/* Your Ritnome BPM: a conga plays the player's BPM for 10 beats, then the countdown */
+/* Your Tempo BPM: a conga plays the player's BPM for 10 beats, then the countdown */
 #screen-speed .sp-top{font-size:1.15rem;font-weight:900;color:#FFD700;letter-spacing:.16em;text-shadow:0 0 24px rgba(255,215,0,.45)}
 #conga{margin:14px 0 6px;display:flex;flex-direction:column;align-items:center}
 #congaDrums{display:flex;align-items:flex-end;justify-content:center;gap:min(3vw,18px)}
@@ -247,14 +249,14 @@ html.swiping,html.swiping body{touch-action:none}
     <button class="box-lang-btn active" id="introLangEN">EN</button>
     <button class="box-lang-btn" id="introLangES">ES</button>
   </div>
-  <div class="vrr-logo">RITNOME <span>BPM</span></div>
-  <div class="vrr-sub" id="kindSub">Cognitivo Gym · Tap Test</div>
+  <div class="vrr-logo">TEMPO <span>BPM</span></div>
+  <div class="vrr-sub" id="kindSub">Gostar Arcade · Tap Test</div>
   <div class="nTabs kindTabs" role="tablist"><button type="button" role="tab" id="kTap">👆 Tap test</button><button type="button" role="tab" id="kSwipe">↗️ Swipe test</button></div>
   <div class="rule-t" id="ruleT"></div>
   <div class="speed-label" id="speedLabel">Speed</div>
   <div class="speed-row" id="speedRow">
-    <button class="speed-btn free active" data-speed="free" type="button"><span id="freeName">🪘 Ritnome BPM</span><small id="freeSub">10-tap speed check · then 25 targets at your BPM</small></button>
-    <label class="bpm-box locked" id="bpmBox"><button type="button" class="bpm-step" id="bpmDown" disabled aria-label="Slower">−</button><input id="bpmInput" type="number" inputmode="numeric" min="10" max="300" step="1" value="" placeholder="—" disabled aria-label="Speed in BPM"><button type="button" class="bpm-step" id="bpmUp" disabled aria-label="Faster">+</button><span>BPM</span><small id="bpmNote">play Ritnome first to unlock</small></label>
+    <button class="speed-btn free active" data-speed="free" type="button"><span id="freeName">🪘 Tempo BPM</span><small id="freeSub">10-tap speed check · then 25 targets at your BPM</small></button>
+    <label class="bpm-box locked" id="bpmBox"><button type="button" class="bpm-step" id="bpmDown" disabled aria-label="Slower">−</button><input id="bpmInput" type="number" inputmode="numeric" min="10" max="300" step="1" value="" placeholder="—" disabled aria-label="Speed in BPM"><button type="button" class="bpm-step" id="bpmUp" disabled aria-label="Faster">+</button><span>BPM</span><small id="bpmNote">play Tempo first to unlock</small></label>
   </div>
   <div class="nTabs" role="tablist"><button type="button" role="tab" id="n10">10 targets</button><button type="button" role="tab" id="n25">25 targets</button></div>
   <div class="sw-row">
@@ -267,7 +269,7 @@ html.swiping,html.swiping body{touch-action:none}
   <button class="box-open-btn" id="progBtn" type="button">📈 MY PROGRESS</button>
   <div class="best-line" id="bestLine"></div>
   <div class="game-switcher">
-    <span class="switcher-btn game-current">Ritnome<br>BPM</span>
+    <span class="switcher-btn game-current">Tempo</span>
     <a class="switcher-btn game-active" href="vr-reactific.html">Reactific</a>
     <a class="switcher-btn game-active" href="vr-swipe-it.html">Swipe<br>It</a>
     <a class="switcher-btn game-active" href="vr-encadena.html">Enca<br>dena</a>
@@ -295,7 +297,7 @@ html.swiping,html.swiping body{touch-action:none}
 <div id="screen-prog">
   <button class="box-back-btn" id="closeProgBtn" style="margin-top:0;margin-bottom:20px">← Back</button>
   <div class="box-title" id="progTitle">MY <span>PROGRESS</span></div>
-  <div class="box-sub" id="progSub">Ritnome speed, run by run</div>
+  <div class="box-sub" id="progSub">Tempo speed, run by run</div>
   <div class="box-section"><div id="progBody"></div></div>
 </div>
 
@@ -304,7 +306,7 @@ html.swiping,html.swiping body{touch-action:none}
 
 <!-- FREE TAP: YOUR SPEED -->
 <div id="screen-speed" role="status" aria-live="polite">
-  <div class="sp-top" id="spTop">Your Ritnome BPM</div>
+  <div class="sp-top" id="spTop">Your Tempo BPM</div>
   <div class="final-num" id="spBpm">0</div>
   <div class="final-label">BPM</div>
   <div class="sp-sub" id="spSub"></div>
@@ -377,7 +379,7 @@ html.swiping,html.swiping body{touch-action:none}
   <button hidden class="box-open-btn" id="endStandingsBtn" style="max-width:280px;margin-top:20px">🏆 THE STANDINGS</button>
   <button class="box-open-btn" id="endProgBtn" type="button" style="max-width:280px">📈 MY PROGRESS</button>
   <button class="next-player-btn" id="nextPlayerBtn">▶ NEXT PLAYER</button>
-  <a href="dynamic-hub.html" id="endHubBtn" style="display:block;margin-top:12px;max-width:280px;margin-left:auto;margin-right:auto;text-decoration:none;text-align:center;padding:13px 24px;border-radius:100px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);color:#fff;font-weight:900;letter-spacing:1px;font-size:.95rem">← THE HUB</a>
+  <a href="dynamic-hub.html" id="endHubBtn" style="display:block;margin-top:12px;max-width:280px;margin-left:auto;margin-right:auto;text-decoration:none;text-align:center;padding:13px 24px;border-radius:100px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);color:#fff;font-weight:900;letter-spacing:1px;font-size:.95rem">← LOBBY</a>
 </div>
 
 <script>
@@ -394,13 +396,13 @@ var TOTAL_BEAT=50, TOTAL_CHECK=10, TOTAL_FREE=25;
 // The game after the speed check: 10 or 25 targets, picked with the tabs on the
 // start screen and remembered on this device (25 until picked).
 try{if(localStorage.getItem('rv-free-n')==='10')TOTAL_FREE=10}catch(e){}
-// Ritnome BPM (the tap test on its own): the same tabs pick a 10- or 25-tap test,
+// Tempo BPM (the tap test on its own): the same tabs pick a 10- or 25-tap test,
 // remembered on this device (10 until picked).
 var SOLO=document.documentElement.classList.contains('solo');
 try{if(SOLO&&localStorage.getItem('rv-check-n')==='25')TOTAL_CHECK=25}catch(e){}
 var TOTAL=TOTAL_BEAT;
 var freeStage='', freeStart=0, freeBPM=0;
-// THE TEST: the tap test (Ritnome BPM) or the swipe test — picked with the tabs
+// THE TEST: the tap test (Tempo BPM) or the swipe test — picked with the tabs
 // at the top of the start screen, remembered on this device (tap until picked).
 // The swipe test plays the same way (10 or 25, each target waits for you) and
 // scores the same way — a BPM — but every target is a Swipe It arrow: only the
@@ -491,7 +493,7 @@ function renderSpeedTabs(){
   if(currentStandingsGame!=='reaction-speed'){row.style.display='none';row.innerHTML='';return}
   row.style.display='flex';
   row.innerHTML=SPEEDS.map(function(v){
-    return '<button class="standings-tab'+(v===currentStandingsSpeed?' active':'')+'" data-speed="'+v+'">'+(v==='free'?'Ritnome':v+' BPM')+'</button>';
+    return '<button class="standings-tab'+(v===currentStandingsSpeed?' active':'')+'" data-speed="'+v+'">'+(v==='free'?'Tempo':v+' BPM')+'</button>';
   }).join('');
   row.querySelectorAll('.standings-tab').forEach(function(btn){
     btn.addEventListener('click',function(){
@@ -626,7 +628,7 @@ function renderStandingsForGame(gameKey){
   renderStandingsTabs();
   renderSpeedTabs();
   var isFreeBoard=false;
-  $('boxSub').textContent=gameConfig.label+(gameKey==='reaction-speed'?' · '+(currentStandingsSpeed==='free'?'Ritnome · at each player\'s own speed':currentStandingsSpeed+' BPM'):'')+' · Player vs. Player';
+  $('boxSub').textContent=gameConfig.label+(gameKey==='reaction-speed'?' · '+(currentStandingsSpeed==='free'?'Tempo · at each player\'s own speed':currentStandingsSpeed+' BPM'):'')+' · Player vs. Player';
 
   var listEl=$('standingsList');
   var tapLogEl=$('standingsTapLog');
@@ -855,12 +857,12 @@ var INTRO_I18N={
 // the language chosen on the start screen (EN / ES).
 var TX={
   en:{
-    nWord:'targets', speed:'Speed', freeName:'🪘 Ritnome BPM', freeSub:'10-tap test · your BPM',
+    nWord:'targets', speed:'Speed', freeName:'🪘 Tempo BPM', freeSub:'10-tap test · your BPM',
     ruleBeat:'<b>50 targets at your BPM.</b> A cell lights up — tap it before the next beat or it counts as a miss (−100). Every hit is +100, and every reaction is shown as its own beats-per-minute.',
-    ruleFree:'<b>Ritnome BPM.</b> 10 targets, one at a time — each waits for you. Tap it and the next one appears. Your 10 taps measure <b>your BPM</b>.',
-    locked:'play Ritnome first to unlock', open:'your Ritnome speed · − / + or type to change',
+    ruleFree:'<b>Tempo BPM.</b> 10 targets, one at a time — each waits for you. Tap it and the next one appears. Your 10 taps measure <b>your BPM</b>.',
+    locked:'play Tempo first to unlock', open:'your Tempo speed · − / + or type to change',
     check:'SPEED CHECK · 10 TAPS', ready:'GET READY...',
-    spTop:'Your Ritnome BPM', spGo:'25 targets at your speed · starting in',
+    spTop:'Your Tempo BPM', spGo:'25 targets at your speed · starting in',
     taps:function(s){return '10 taps in '+s+'s'}, newBest:function(b){return 'NEW BEST (was '+b+')'}, yourBest:function(b){return 'your best: '+b+' BPM'},
     ns_up:function(h,t,n){return h+'/'+t+' — ready for '+n+' BPM?'},
     ns_down:function(h,t,n){return h+'/'+t+' — try '+n+' BPM next'},
@@ -868,14 +870,14 @@ var TX={
     nsBtn:function(n){return '▶ PLAY AT '+n+' BPM'},
     endFree:function(b,p){return 'Hits · at your speed, '+b+' BPM · '+p+' pts'}, endPts:'Total Points',
     beatOn:'Beat: on', beatOff:'Beat: off', allAges:'All',
-    sizeS:'Targets: small', sizeN:'Targets: normal', sizeB:'Targets: big', soloLab:'Your Ritnome BPM', tapByTap:'Tap by tap', miss:'miss',
-    progBtn:'📈 MY PROGRESS', progTitle:'MY <span>PROGRESS</span>', progSub:'Ritnome speed, run by run', back:'← Back',
+    sizeS:'Targets: small', sizeN:'Targets: normal', sizeB:'Targets: big', soloLab:'Your Tempo BPM', tapByTap:'Tap by tap', miss:'miss',
+    progBtn:'📈 MY PROGRESS', progTitle:'MY <span>PROGRESS</span>', progSub:'Tempo speed, run by run', back:'← Back',
     progNoName:'Type the player’s name first.', loading:'Loading…',
-    progNone:'No Ritnome runs yet — play Ritnome to start the line.',
-    progOne:'One Ritnome run so far — play it again to see the line.',
+    progNone:'No Tempo runs yet — play Tempo to start the line.',
+    progOne:'One Tempo run so far — play it again to see the line.',
     first:'First', latest:'Latest', best:'Best', earlier:'earlier', runs:'runs',
     change:function(d){return '<b>'+(d>0?'+':'')+d+' BPM</b> since the first run'},
-    kTap:'👆 Tap test', kSwipe:'↗️ Swipe test', subTap:'Cognitivo Gym · Tap Test', subSw:'Cognitivo Gym · Swipe Test', nWordSw:'swipes',
+    kTap:'👆 Tap test', kSwipe:'↗️ Swipe test', subTap:'Gostar Arcade · Tap Test', subSw:'Gostar Arcade · Swipe Test', nWordSw:'swipes',
     ruleSw:'<b>Swipe test.</b> 10 arrows, one at a time — each waits for you. Swipe it the way it points and the next one appears. Only the right swipes count — they measure <b>your BPM</b>.',
     checkSw:'SWIPE TEST · 10 SWIPES', swLab:'Swipe test', swTime:function(s){return '10 swipes in '+s+'s'}, rightW:'right',
     why_off:'Off the arrow', why_way:'Wrong way', why_early:'Too early', why_tap:'Swipe, don’t tap',
@@ -886,12 +888,12 @@ var TX={
     changeSw:function(d){return '<b>'+(d>0?'+':'')+d+' BPM</b> since the first run'}
   },
   es:{
-    nWord:'objetivos', speed:'Velocidad', freeName:'🪘 Ritnome BPM', freeSub:'prueba de 10 toques · tu BPM',
+    nWord:'objetivos', speed:'Velocidad', freeName:'🪘 Tempo BPM', freeSub:'prueba de 10 toques · tu BPM',
     ruleBeat:'<b>50 objetivos a tu BPM.</b> Se ilumina una celda — tócala antes del próximo pulso o cuenta como fallo (−100). Cada acierto vale +100, y cada reacción se muestra como sus propios pulsos por minuto.',
-    ruleFree:'<b>Ritnome BPM.</b> 10 objetivos, uno a la vez — cada uno te espera. Tócalo y aparece el próximo. Tus 10 toques miden <b>tu BPM</b>.',
-    locked:'juega Ritnome primero para desbloquear', open:'tu velocidad de Ritnome · − / + o escribe para cambiar',
+    ruleFree:'<b>Tempo BPM.</b> 10 objetivos, uno a la vez — cada uno te espera. Tócalo y aparece el próximo. Tus 10 toques miden <b>tu BPM</b>.',
+    locked:'juega Tempo primero para desbloquear', open:'tu velocidad de Tempo · − / + o escribe para cambiar',
     check:'PRUEBA DE VELOCIDAD · 10 TOQUES', ready:'PREPÁRATE...',
-    spTop:'Tu BPM Ritnome', spGo:'25 objetivos a tu velocidad · empieza en',
+    spTop:'Tu BPM Tempo', spGo:'25 objetivos a tu velocidad · empieza en',
     taps:function(s){return '10 toques en '+s+'s'}, newBest:function(b){return 'NUEVO RÉCORD (antes '+b+')'}, yourBest:function(b){return 'tu récord: '+b+' BPM'},
     ns_up:function(h,t,n){return h+'/'+t+' — ¿listo para '+n+' BPM?'},
     ns_down:function(h,t,n){return h+'/'+t+' — prueba '+n+' BPM'},
@@ -899,14 +901,14 @@ var TX={
     nsBtn:function(n){return '▶ JUGAR A '+n+' BPM'},
     endFree:function(b,p){return 'Aciertos · a tu velocidad, '+b+' BPM · '+p+' pts'}, endPts:'Puntos Totales',
     beatOn:'Pulso: sí', beatOff:'Pulso: no', allAges:'Todos',
-    sizeS:'Objetivos: pequeños', sizeN:'Objetivos: normales', sizeB:'Objetivos: grandes', soloLab:'Tu BPM Ritnome', tapByTap:'Toque a toque', miss:'fallo',
-    progBtn:'📈 MI PROGRESO', progTitle:'MI <span>PROGRESO</span>', progSub:'Velocidad de Ritnome, juego por juego', back:'← Atrás',
+    sizeS:'Objetivos: pequeños', sizeN:'Objetivos: normales', sizeB:'Objetivos: grandes', soloLab:'Tu BPM Tempo', tapByTap:'Toque a toque', miss:'fallo',
+    progBtn:'📈 MI PROGRESO', progTitle:'MI <span>PROGRESO</span>', progSub:'Velocidad de Tempo, juego por juego', back:'← Atrás',
     progNoName:'Escribe el nombre del jugador primero.', loading:'Cargando…',
-    progNone:'Todavía no hay juegos de Ritnome — juega Ritnome para empezar la línea.',
-    progOne:'Un juego de Ritnome hasta ahora — juégalo otra vez para ver la línea.',
+    progNone:'Todavía no hay juegos de Tempo — juega Tempo para empezar la línea.',
+    progOne:'Un juego de Tempo hasta ahora — juégalo otra vez para ver la línea.',
     first:'Primero', latest:'Último', best:'Récord', earlier:'antes', runs:'juegos',
     change:function(d){return '<b>'+(d>0?'+':'')+d+' BPM</b> desde el primer juego'},
-    kTap:'👆 Prueba de toques', kSwipe:'↗️ Prueba de deslizar', subTap:'Cognitivo Gym · Prueba de Toques', subSw:'Cognitivo Gym · Prueba de Deslizar', nWordSw:'flechas',
+    kTap:'👆 Prueba de toques', kSwipe:'↗️ Prueba de deslizar', subTap:'Gostar Arcade · Prueba de Toques', subSw:'Gostar Arcade · Prueba de Deslizar', nWordSw:'flechas',
     ruleSw:'<b>Prueba de deslizar.</b> 10 flechas, una a la vez — cada una te espera. Deslízala hacia donde apunta y aparece la próxima. Solo cuentan los deslizamientos correctos — miden <b>tu BPM</b>.',
     checkSw:'PRUEBA DE DESLIZAR · 10 FLECHAS', swLab:'Prueba de deslizar', swTime:function(s){return '10 flechas en '+s+'s'}, rightW:'correctas',
     why_off:'Fuera de la flecha', why_way:'Dirección equivocada', why_early:'Muy temprano', why_tap:'Desliza, no toques',
@@ -1061,7 +1063,7 @@ function startFreeGame(){
   var newBest=freeBPM>prevBPM;
   try{localStorage.setItem(freeKey(currentPlayerName),String(freeBPM));if(newBest)localStorage.setItem(bk,String(freeBPM))}catch(e){}
   BPM=freeBPM;PACE_MS=Math.round(60000/BPM);
-  if(document.documentElement.classList.contains('solo')){   // Ritnome BPM: the tap test only — straight to the result
+  if(document.documentElement.classList.contains('solo')){   // Tempo BPM: the tap test only — straight to the result
     phase='done';clrT();targetEl.classList.remove('visible');msg('','go');
     pbShow(freeBPM,function(r){var m=/^free-(\d+)$/.exec(r.speed||'');return m?+m[1]:null},'BPM');
     recordScoreToStandings(currentPlayerName,TOTAL_CHECK,Math.round(secs*1000/TOTAL_CHECK),TOTAL_CHECK,0);
@@ -1307,7 +1309,7 @@ function beatClick(){
   }catch(e){}
 }
 // THE CONGAS — after the 10-tap check, 10 conga hits at the player's own BPM
-// (Your Ritnome BPM): three drums — tumba (low), conga (middle), quinto
+// (Your Tempo BPM): three drums — tumba (low), conga (middle), quinto
 // (high) — one drum per beat in a random order, never the same drum twice
 // in a row. Scheduled on the audio clock so the beat stays exact.
 var CONGA_BEATS=10;

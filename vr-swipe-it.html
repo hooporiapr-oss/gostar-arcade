@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="arcade-records.js"></script>
+<link rel="icon" type="image/svg+xml" href="brand/gostar-arcade-mark.svg">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Swipe It | Reaction Velocity</title>
+<title>Swipe It · Gostar Arcade</title>
 <!-- SWIPE IT
      The BPM box opens on the player's best Reaction Speed BPM (− / + or
      type any speed, 10–300): that is how fast each arrow flashes.
@@ -97,7 +99,7 @@ html,body{height:100%;background:#000;color:#fff;font-family:Arial,sans-serif;ov
 </style>
 <!-- The player: one name for every game (see jugador.js) -->
 <script>(function(){var g=function(k){try{return sessionStorage.getItem(k)==='1'}catch(e){return false}};
-  // which sign-in: Reaction Mobile (phones), Reaction Velocity (vreaction.com) or Cognitivo Gym
+  // which sign-in: Reaction Mobile (phones), Reaction Velocity (vreaction.com) or Gostar Arcade
   var k=g('rm-gate-pass')?['mobile-hub.html','rm-']:g('reaction-velocity-gate-pass')?['reaction-velocity.html','reaction-velocity-']:['dynamic-hub.html','ritnome-'];
   window.JUGADOR={modo:'juego',aqui:true,hub:k[0],escuela:k[1]+'school',categoria:k[1]+'category',tablas:['vr_mobile_standings','vr_reaction_speed_standings','vr_reactific_standings','dynamic_memory_quarter_standings'],lista:{url:'https://sdaphocueugzfvjovuxd.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNkYXBob2N1ZXVnemZ2am92dXhkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2MjQyMDgsImV4cCI6MjA5OTIwMDIwOH0.pDAzf4P6dD9eNEBlnP95SdF5BI-R84-Rdc0vKzYcn7M'}}})();</script>
 <script src="jugador.js"></script>
@@ -148,7 +150,7 @@ html,body{height:100%;background:#000;color:#fff;font-family:Arial,sans-serif;ov
   <div class="btns top">
     <button class="go" id="againBtn" type="button" data-t="again">Play again</button>
     <button class="btn2" id="nextPlayerBtn" type="button" data-t="nextp">Next Player</button>
-    <a class="btn2" href="mobile-hub.html">← THE HUB</a>
+    <a class="btn2" href="mobile-hub.html">← LOBBY</a>
   </div>
   <div class="card"><h3 data-t="dots">Arrow by arrow</h3><div class="dots" id="dots"></div></div>
   <div class="card"><h3 id="progH">My Progress · Swipe It</h3><div id="prog"></div></div>
@@ -159,22 +161,22 @@ var $=function(id){return document.getElementById(id)};
 /* ── language: opens in Spanish; EN / ES on the start screen (same choice as Reaction Speed, remembered on this device) ── */
 var TX={
   es:{s1:'Una flecha destella una vez a tu velocidad, cada vez en otro lugar',s2:'Desliza donde estaba, hacia donde apuntaba',s3:'Rápido: tu deslizamiento da tu BPM · 25 flechas',lab:'BPM de Swipe It',flashAt:'parpadeo a',
-      start:'▶ Empezar · 25 flechas',speedLbl:'Velocidad',hint:'Una flecha destella una vez a tu velocidad, en otro lugar. Desliza donde estaba, hacia donde apuntaba — tu deslizamiento da tu BPM. 25 flechas.',name:'Tu nombre',hub:'← EL HUB',exit:'← Salir',newp:'Nuevo jugador',goRS:'⚡ Juega Reaction Speed primero',
+      start:'▶ Empezar · 25 flechas',speedLbl:'Velocidad',hint:'Una flecha destella una vez a tu velocidad, en otro lugar. Desliza donde estaba, hacia donde apuntaba — tu deslizamiento da tu BPM. 25 flechas.',name:'Tu nombre',hub:'← INICIO',exit:'← Salir',newp:'Nuevo jugador',goRS:'⚡ Juega Reaction Speed primero',
       noRS:'aún no hay Reaction Speed — juégalo primero',fromRS:'tu velocidad viene de Reaction Speed',mine:'tu velocidad · − / + o escribe cualquier velocidad',rsNote:'tu Reaction Speed · − / + o escribe cualquier velocidad',
       hit:'acierto',hits:'aciertos',of:'de',at:'a',dots:'Flecha por flecha',prog:'Mi progreso · Swipe It',again:'Jugar otra vez',nextp:'Siguiente jugador',
       first:'PRIMERA MARCA',firstSub:'la que hay que superar la próxima vez',pb:'¡NUEVO RÉCORD PERSONAL!',was:'tu mejor era',best:'Tu mejor a',strong:'Muy bien — prueba',tryS:'Prueba',next:'la próxima vez',
       again1:'Juega otra vez a',again2:'para empezar tu línea de progreso.',
       'Too slow':'Muy lento','Off the arrow':'Fuera de la flecha','Wrong way':'Dirección equivocada','Too early':'Muy temprano','Swipe, don’t tap':'Desliza, no toques'},
   en:{s1:'An arrow flashes once at your speed, in a new spot each time',s2:'Swipe where it was, the way it pointed',s3:'Fast — your swipe gives your BPM · 25 arrows',lab:'Swipe It BPM',flashAt:'flashing at',
-      start:'▶ Start · 25 arrows',speedLbl:'Speed',hint:'An arrow flashes once at your speed, in a new spot. Swipe where it was, the way it pointed — your swipe gives your BPM. 25 arrows.',name:'Your name',hub:'← THE HUB',exit:'← Exit',newp:'New player',goRS:'⚡ Play Reaction Speed first',
+      start:'▶ Start · 25 arrows',speedLbl:'Speed',hint:'An arrow flashes once at your speed, in a new spot. Swipe where it was, the way it pointed — your swipe gives your BPM. 25 arrows.',name:'Your name',hub:'← LOBBY',exit:'← Exit',newp:'New player',goRS:'⚡ Play Reaction Speed first',
       noRS:'no Reaction Speed yet — play it first',fromRS:'your speed comes from Reaction Speed',mine:'your speed · − / + or type any speed',rsNote:'your Reaction Speed · − / + or type any speed',
       hit:'hit',hits:'hits',of:'of',at:'at',dots:'Arrow by arrow',prog:'My Progress · Swipe It',again:'Play again',nextp:'Next Player',
       first:'FIRST MARK SET',firstSub:'the one to beat next time',pb:'NEW PERSONAL BEST!',was:'your best was',best:'Your best at',strong:'Strong — try',tryS:'Try',next:'next',
       again1:'Play again at',again2:'to start your progress line.'}
 };
 var LANG='es'; try{if(localStorage.getItem('rs-lang')==='en')LANG='en'}catch(e){}
-// Cognitivo Gym calls its tap test Ritnome BPM
-if(MOVIL.mode==='gym'){TX.en.goRS='⚡ Play Ritnome BPM first';TX.es.goRS='⚡ Juega Ritnome BPM primero'}
+// Gostar Arcade calls its tap test Tempo BPM
+if(MOVIL.mode==='gym'){TX.en.goRS='⚡ Play Tempo BPM first';TX.es.goRS='⚡ Juega Tempo BPM primero'}
 function T(k){return (TX[LANG]&&TX[LANG][k])||TX.en[k]||k}
 function applyLang(){
   document.documentElement.lang=LANG;
@@ -198,7 +200,7 @@ function show(id){['intro','play','end'].forEach(function(s){$(s).hidden=(s!==id
 /* ── the speed box: opens on the player's current (latest) Reaction Speed BPM ── */
 function rsKey(x){return 'rv-rs-bpm:'+String(x||'').trim().toLowerCase()}
 function freeKey(x){return 'rv-free-bpm:'+String(x||'').trim().toLowerCase()}
-// Cognitivo Gym keeps the tap Reaction Speed: its Free Tap comes first there; vreaction.com: the new Reaction Speed first
+// Gostar Arcade keeps the tap Reaction Speed: its Free Tap comes first there; vreaction.com: the new Reaction Speed first
 function savedBPM(x){try{var a=localStorage.getItem(rsKey(x)),b=localStorage.getItem(freeKey(x));if(MOVIL.mode==='gym'){var t=a;a=b;b=t}var v=parseInt(a,10);if(v>0)return v;v=parseInt(b,10);return isNaN(v)?0:v}catch(e){return 0}}
 var asked={}, touched=false;
 function askBest(x){

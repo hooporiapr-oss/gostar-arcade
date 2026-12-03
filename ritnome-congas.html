@@ -6,11 +6,11 @@ if (sessionStorage.getItem('ritnome-gate-pass') !== '1') { window.location.repla
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
-<title>Ritnome | Cognitivo Gym</title>
+<title>Conga Warm-up · Ritnome</title>
 <!-- RITNOME — our conga groove (three congas: tumba, conga, quinto) played live at
      any BPM, 40 to 200: − / + (hold to keep going), the bar, or tap the beat in.
      A warm-up station before the games: kids clap, march or tap along.
-     Opens at the player's own Ritnome BPM (Reaction Speed's Free Tap) when there is one.
+     Opens at the player's own Tempo BPM (Reaction Speed's Free Tap) when there is one.
      Every sound is made in the page from the shape of a drum skin — no recordings.
      (ritnome.html is the earlier Ritnome game, kept as it was.) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -81,7 +81,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 </head>
 <body>
 <div class="top">
-  <a class="exit" id="exit" href="dynamic-hub.html">← Gym</a>
+  <a class="exit" id="exit" href="dynamic-hub.html">← Lobby</a>
   <div class="brand">RIT<span>NOME</span></div>
   <div class="lang"><button type="button" id="es" aria-pressed="true">ES</button><button type="button" id="en" aria-pressed="false">EN</button></div>
 </div>
@@ -221,14 +221,14 @@ function beatDot(b){var d=$('beats').children;for(var i=0;i<4;i++)d[i].classList
 
 // ── Words: Spanish first, English on the toggle ──
 var W={es:{mine:'tu BPM Ritnome',use:'Usar mi BPM',play:'▶ TOCAR',stop:'■ PARAR',tap:'👆 MARCA EL RITMO',hint:'Sube y baja el BPM con − / + o la barra — la conga cambia al instante. «Marca el ritmo»: toca 4 veces al pulso y el Ritnome lo sigue.'},
-       en:{mine:'your Ritnome BPM',use:'Use my BPM',play:'▶ PLAY',stop:'■ STOP',tap:'👆 TAP THE BEAT',hint:'Move the BPM up and down with − / + or the bar — the congas change right away. "Tap the beat": tap 4 times on the pulse and the Ritnome follows.'}};
+       en:{mine:'your Tempo BPM',use:'Use my BPM',play:'▶ PLAY',stop:'■ STOP',tap:'👆 TAP THE BEAT',hint:'Move the BPM up and down with − / + or the bar — the congas change right away. "Tap the beat": tap 4 times on the pulse and the Ritnome follows.'}};
 var lang='es';function T(){return W[lang]}
 function setLang(l){lang=l;$('es').setAttribute('aria-pressed',l==='es');$('en').setAttribute('aria-pressed',l==='en');document.documentElement.lang=l;
   $('play').textContent=running?T().stop:T().play;$('tap').textContent=T().tap;$('hint').textContent=T().hint;if(typeof showWho==='function')showWho();try{localStorage.setItem('rs-lang',l)}catch(e){}}
 $('es').onclick=function(){setLang('es')};$('en').onclick=function(){setLang('en')};
 function $(id){return document.getElementById(id)}
 // The player on this tablet (jugador.js keeps the name): start at their own
-// Ritnome BPM from Reaction Speed's Free Tap; otherwise the last BPM used here, or 90.
+// Tempo BPM from Reaction Speed's Free Tap; otherwise the last BPM used here, or 90.
 var player='',mine=0;
 try{player=(localStorage.getItem('gym-player')||'').trim();mine=parseInt(localStorage.getItem('rv-free-bpm:'+player.toLowerCase()),10)||0}catch(e){}
 function showWho(){

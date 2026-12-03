@@ -1,0 +1,125 @@
+/* ══════════════════════════════════════════════════════════════════
+   GOSTAR ARCADE — theme for the sign-in and the lobby
+   Palette: night navy, neon magenta, electric cyan, arcade yellow, white.
+   Motion is gentle and stops entirely for prefers-reduced-motion; nothing
+   flashes faster than three times a second.
+   ══════════════════════════════════════════════════════════════════ */
+:root{
+  --navy:#0B0F2A; --navy2:#121840; --navy3:#1B2358;
+  --mag:#FF2E88; --cyan:#22D3EE; --yel:#FFD23F; --white:#FFFFFF;
+  --muted:#A9B1D6; --line:rgba(255,255,255,.12);
+  --c-speed:#FFD23F; --c-zones:#22D3EE; --c-chains:#FF2E88;
+  --r:18px;
+  --pixel:"Courier New",ui-monospace,monospace;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--navy);color:var(--white);font-family:var(--font);-webkit-font-smoothing:antialiased}
+body.ga{min-height:100vh;background:
+  radial-gradient(ellipse 80% 50% at 50% -10%,rgba(255,46,136,.22),transparent 70%),
+  radial-gradient(ellipse 60% 40% at 100% 100%,rgba(34,211,238,.14),transparent 70%),
+  var(--navy)}
+body.ga::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:28px 28px}
+a{color:inherit}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px;border-radius:8px}
+
+/* top bar */
+.ga-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 16px;
+  background:rgba(11,15,42,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.ga-top .logo{height:44px;width:auto;display:block}
+.ga-top .sp{flex:1}
+.ga-pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(255,255,255,.05);color:var(--white);font-size:.82rem;font-weight:800;letter-spacing:.04em;cursor:pointer;text-decoration:none}
+.ga-pill[aria-pressed="true"],.ga-pill.on{border-color:var(--cyan);color:var(--cyan)}
+.ga-lang{flex:0 0 auto;display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.ga-lang button{min-height:40px;min-width:44px;padding:0 10px;border:0;background:transparent;color:var(--muted);font-weight:900;cursor:pointer}
+.ga-lang button[aria-pressed="true"]{background:var(--white);color:var(--navy)}
+
+/* page */
+.ga-wrap{position:relative;max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+.ga-hero{display:grid;gap:10px;padding:18px 0 8px;text-align:center}
+.ga-tag{font-family:var(--pixel);font-weight:900;letter-spacing:.32em;color:var(--yel);font-size:clamp(.8rem,2.6vw,1.05rem)}
+.ga-hero h1{font-size:clamp(1.8rem,6vw,3rem);font-weight:900;letter-spacing:-.01em;line-height:1.05}
+.ga-hero h1 em{font-style:normal;color:var(--cyan)}
+.ga-who{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;color:var(--muted);font-size:.9rem}
+.ga-who span{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+
+/* stats strip */
+.ga-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 6px}
+.ga-stat{padding:14px 10px;border-radius:var(--r);background:var(--navy2);border:1px solid var(--line);text-align:center}
+.ga-stat b{display:block;font-family:var(--pixel);font-size:clamp(1.4rem,5vw,2rem);color:var(--yel)}
+.ga-stat span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* section headings + category tabs */
+.ga-h2{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 0 12px}
+.ga-h2 h2{font-size:1.15rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.ga-h2 small{color:var(--muted);font-size:.8rem}
+.ga-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.ga-tabs button{flex:0 0 auto;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);
+  color:var(--muted);font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem;cursor:pointer}
+.ga-tabs button[aria-pressed="true"]{background:var(--white);color:var(--navy);border-color:var(--white)}
+
+/* game tiles */
+.ga-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:14px}
+.ga-game{--c:var(--yel);position:relative;display:flex;flex-direction:column;gap:8px;min-height:170px;padding:18px;border-radius:var(--r);
+  background:linear-gradient(160deg,var(--navy3),var(--navy2) 60%);border:1px solid var(--line);text-decoration:none;overflow:hidden;
+  transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+.ga-game[data-cat="zones"]{--c:var(--c-zones)} .ga-game[data-cat="chains"]{--c:var(--c-chains)}
+.ga-game::after{content:"";position:absolute;right:-1px;top:-1px;width:54px;height:54px;
+  background:conic-gradient(from 90deg at 100% 0,var(--c) 0 25%,transparent 0);opacity:.9;
+  clip-path:polygon(100% 0,100% 100%,0 0)}
+.ga-game:hover,.ga-game:focus-visible{transform:translateY(-3px);border-color:var(--c);box-shadow:0 10px 30px -10px var(--c)}
+.ga-game .cat{font-size:.68rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:var(--c)}
+.ga-game h3{font-size:1.45rem;font-weight:900;line-height:1.1}
+.ga-game p{font-size:.9rem;line-height:1.4;color:var(--muted);flex:1}
+.ga-game .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ga-best{font-family:var(--pixel);font-weight:900;font-size:.82rem;color:var(--white)}
+.ga-best.none{color:var(--muted)}
+.ga-play{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border-radius:12px;background:var(--c);color:var(--navy);
+  font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
+
+/* achievements */
+.ga-ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ga-badge{display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;background:var(--navy2);border:1px solid var(--line)}
+.ga-badge i{flex:0 0 42px;height:42px;display:grid;place-items:center;border-radius:10px;font-style:normal;font-family:var(--pixel);font-weight:900;
+  background:rgba(255,255,255,.06);color:var(--muted);border:1px dashed var(--line)}
+.ga-badge b{display:block;font-size:.86rem}
+.ga-badge small{display:block;font-size:.72rem;color:var(--muted);line-height:1.3}
+.ga-badge.on i{background:var(--yel);color:var(--navy);border:0;box-shadow:0 0 18px rgba(255,210,63,.5)}
+.ga-badge:not(.on){opacity:.7}
+
+/* leaderboard + extra cards */
+.ga-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.ga-card{padding:18px;border-radius:var(--r);background:var(--navy2);border:1px solid var(--line)}
+.ga-card h3{font-size:1.05rem;margin-bottom:6px}
+.ga-card p{color:var(--muted);font-size:.9rem;line-height:1.45;margin-bottom:12px}
+.ga-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--cyan);color:var(--cyan);
+  font-weight:900;text-decoration:none;letter-spacing:.04em}
+.ga-foot{margin-top:40px;text-align:center;color:var(--muted);font-size:.78rem;letter-spacing:.08em}
+
+/* the player chip jugador.js adds on the lobby */
+#jg-chip{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;
+  border-radius:999px;background:rgba(18,24,64,.95);border:1px solid var(--line);font-weight:800;font-size:.86rem;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#jg-chip button{min-height:36px;padding:0 14px;border-radius:999px;border:0;background:var(--mag);color:var(--white);font-weight:900;cursor:pointer}
+
+/* entrance (skipped with reduced motion) */
+.ga-in{animation:gaIn .45s ease both}
+@keyframes gaIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* sign-in page */
+.ga-gate{min-height:100vh;display:grid;place-items:center;padding:24px}
+.ga-gate .box{width:100%;max-width:440px;text-align:center;display:grid;gap:16px}
+.ga-gate .logo{width:min(320px,80vw);height:auto;margin:0 auto}
+.ga-gate input{width:100%;min-height:58px;padding:0 16px;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.06);color:var(--white);
+  font-size:1.25rem;font-weight:900;letter-spacing:.12em;text-align:center;text-transform:uppercase}
+.ga-gate input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 24px rgba(34,211,238,.35)}
+.ga-gate .go{min-height:58px;border-radius:14px;border:0;background:var(--mag);color:var(--white);font-size:1.1rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 30px -8px var(--mag)}
+.ga-gate .go:disabled{opacity:.6}
+.ga-gate .err{min-height:1.4em;font-size:.92rem}
+.ga-gate .note{color:var(--muted);font-size:.85rem;line-height:1.5}
+.shake{animation:gaShake .4s}
+@keyframes gaShake{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}

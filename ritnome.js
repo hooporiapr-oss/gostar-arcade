@@ -3,7 +3,7 @@
    Three congas: tumba (low, the pulse on every beat), conga (middle,
    heel-tip-slap pattern) and quinto (high, the dembow accents and the
    rolls). Every sound is made here from the shape of a drum skin — no
-   recordings. The same groove as Cognitivo Gym's Ritnome station.
+   recordings. The same groove as Gostar Arcade's Ritnome station.
 
    RITNOME.mount(el, {bpm, lang})  draws the drums + a "touch to play" button in el
    RITNOME.set(bpm)                plays at another speed (lands on the next note)
@@ -12,7 +12,7 @@
    RITNOME.phrase({bpm, beats, delay, drums})
                                    plays the groove by itself for a set number of beats and
                                    ends on a roll and a final hit on the last beat — the
-                                   "Tu BPM Ritnome" moment after Free Tap. drums: the page's
+                                   "Tu BPM Tempo" moment after Free Tap. drums: the page's
                                    own three drum elements, which get the class 'hit'.
    ══════════════════════════════════════════════════════════════════ */
 (function(){

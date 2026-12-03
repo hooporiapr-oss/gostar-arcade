@@ -12,10 +12,10 @@
 (function(){
   'use strict';
   var ES = {
-    '← Exit':'← Salir', '⛶ Fullscreen':'⛶ Pantalla completa', 'New player':'Nuevo jugador',
+    '← Exit':'← Salir', '← LOBBY':'← INICIO', '⛶ Fullscreen':'⛶ Pantalla completa', 'New player':'Nuevo jugador',
     'Speed':'Velocidad', 'Chain speed':'Velocidad de la cadena',
     '⚡ Play Reaction Speed first':'⚡ Juega Reaction Speed primero',
-    '⚡ Play Ritnome BPM first':'⚡ Juega Ritnome BPM primero',
+    '⚡ Play Tempo BPM first':'⚡ Juega Tempo BPM primero',
     'your Reaction Speed · − / + or type any speed':'tu Reaction Speed · − / + o escribe cualquier velocidad',
     'no Reaction Speed yet — play it first':'aún no hay Reaction Speed — juégalo primero',
     'your speed comes from Reaction Speed':'tu velocidad viene de Reaction Speed',
@@ -26,18 +26,18 @@
     '🔴 START · TAP ONLY ON RED':'🔴 EMPEZAR · TOCA SOLO EN ROJO', '▶ START':'▶ EMPEZAR',
     '🔴 START · SWIPE ONLY THE RED':'🔴 EMPEZAR · DESLIZA SOLO EL ROJO',
     '📈 MY PROGRESS':'📈 MI PROGRESO', '🏆 THE STANDINGS':'🏆 LA CLASIFICACIÓN',
-    'Reaction Velocity · To The Beat of the Ritnome':'Reaction Velocity · Al ritmo del Ritnome',
-    'Moving target, colors flash to the Ritnome — tap ONLY on RED. 10 reds.':'Objetivo en movimiento, los colores cambian al ritmo del Ritnome — toca SOLO el ROJO. 10 rojos.',
-    'Moving arrow, colors flash to the Ritnome — swipe ONLY the RED, the way it points. 10 reds.':'Flecha en movimiento, los colores cambian al ritmo del Ritnome — desliza SOLO la ROJA, hacia donde apunta. 10 rojos.',
+    'Gostar Arcade · To Your Tempo':'Gostar Arcade · A tu tempo',
+    'Moving target, colors flash to your tempo — tap ONLY on RED. 10 reds.':'Objetivo en movimiento, los colores cambian a tu tempo — toca SOLO el ROJO. 10 rojos.',
+    'Moving arrow, colors flash to your tempo — swipe ONLY the RED, the way it points. 10 reds.':'Flecha en movimiento, los colores cambian a tu tempo — desliza SOLO la ROJA, hacia donde apunta. 10 rojos.',
     'Reaction Velocity · The 2-1-2 Zone':'Reaction Velocity · La zona 2-1-2',
-    'Cognitivo Gym · The 2-1-2 Zone':'Cognitivo Gym · La zona 2-1-2',
+    'Gostar Arcade · The 2-1-2 Zone':'Gostar Arcade · La zona 2-1-2',
     'Watch the chain light up inside the key — one ball per beat, at your speed — then repeat it back. Every round adds one more ball; one wrong tap ends the run.':
       'Mira la cadena encenderse dentro de la llave — un balón por pulso, a tu velocidad — y repítela. Cada ronda suma un balón; un toque equivocado termina la partida.',
     'Your best final score: ':'Tu mejor puntuación final: '
   };
   var PATTERNS = [
     [/^Each ball lights for ([\d.]+) s · one ball per beat at (\d+) BPM\. Repeat it back at your own pace\.$/, 'Cada balón se enciende $1 s · un balón por pulso a $2 BPM. Repítela a tu ritmo.'],
-    [/^Your best on the (\d+) Ritnome: $/, 'Tu mejor en el Ritnome a $1: '],
+    [/^Your best at (\d+) BPM: $/, 'Tu mejor a $1 BPM: '],
     [/^(\d+) taps$/, '$1 toques']
   ];
   var KEY = 'rs-lang';

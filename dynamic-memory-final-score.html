@@ -8,7 +8,7 @@ if (sessionStorage.getItem('dynamic-memory-gate-pass') !== '1') {
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<title>Final Score — Dynamic Memory</title>
+<title>Final Score · Gostar Arcade</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 
@@ -114,10 +114,10 @@ footer{margin-top:16px;font-size:.68rem;color:#6b5d52;letter-spacing:.02em}
     <div class="final-title">GAME <span>COMPLETE</span></div>
 
     <div class="qs-board">
-      <div class="qs-cell"><div class="qs-label">Recall</div><div class="qs-val" id="fsQ1">0</div></div>
-      <div class="qs-cell"><div class="qs-label">Reflex</div><div class="qs-val" id="fsQ2">0</div></div>
+      <div class="qs-cell"><div class="qs-label">Echo</div><div class="qs-val" id="fsQ1">0</div></div>
+      <div class="qs-cell"><div class="qs-label">Reflex Rush</div><div class="qs-val" id="fsQ2">0</div></div>
       <div class="qs-cell"><div class="qs-label">Replay</div><div class="qs-val" id="fsQ3">0</div></div>
-      <div class="qs-cell"><div class="qs-label">Recognition</div><div class="qs-val" id="fsQ4">0</div></div>
+      <div class="qs-cell"><div class="qs-label">Flash Find</div><div class="qs-val" id="fsQ4">0</div></div>
     </div>
 
     <div class="total-row">
@@ -213,12 +213,12 @@ async function saveToStandings(payload){
       statusEl.style.color='#00D9A5';
     }else{
       var bodyText=await res.text().catch(function(){return ''});
-      console.error('Dynamic Memory standings write failed:',res.status,bodyText);
+      console.error('Gostar Arcade standings write failed:',res.status,bodyText);
       statusEl.textContent='⚠ Couldn\'t save (error '+res.status+') — score still stands above, just not on the board';
       statusEl.style.color='#FF6B35';
     }
   }catch(e){
-    console.error('Dynamic Memory standings write — network error:',e);
+    console.error('Gostar Arcade standings write — network error:',e);
     statusEl.textContent='⚠ Couldn\'t reach the standings server — score still stands above, just not on the board';
     statusEl.style.color='#FF6B35';
   }

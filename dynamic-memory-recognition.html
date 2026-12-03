@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="arcade-records.js"></script>
+<link rel="icon" type="image/svg+xml" href="brand/gostar-arcade-mark.svg">
 <script>
 if (sessionStorage.getItem('dynamic-memory-gate-pass') !== '1') {
   window.location.replace('index.html');
@@ -8,7 +10,7 @@ if (sessionStorage.getItem('dynamic-memory-gate-pass') !== '1') {
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Recognition | Hooporia</title>
+<title>Flash Find · Gostar Arcade</title>
 <style>
 [hidden]{display:none !important}
 /* -- Recognition (embedded, own scope) -- */
@@ -179,7 +181,7 @@ html.plain .rcg-cell{border-radius:50%!important;aspect-ratio:1/1;height:100%;wi
 <div id="recog_screen-intro">
   <button style="position:fixed;top:16px;left:16px;padding:8px 16px;border:2px solid rgba(255,255,255,.25);background:rgba(0,0,0,.5);color:#fff;font-size:.78rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;cursor:pointer;z-index:120" id="recognitionExitBtn" type="button">← Back</button>
   <input type="text" id="playerNameInputMain" class="name-input" maxlength="20" placeholder="Your name" autocomplete="off" style="max-width:420px;margin:16px auto 14px">
-  <button class="rcg-big-btn" id="recog_startBtn">▶ RECOGNITION</button>
+  <button class="rcg-big-btn" id="recog_startBtn">▶ FLASH FIND</button>
   <a hidden class="rcg-standings-btn" href="dynamic-memory-standings-gate.html?tab=recognition">🏆 Standings</a>
   <div style="margin-top:24px;font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#4a5058">Powered by <a href="https://hooporia.com" target="_blank" rel="noopener" style="color:#8892a0;font-style:italic;text-decoration:underline">Gostar Digital</a></div>
 </div>

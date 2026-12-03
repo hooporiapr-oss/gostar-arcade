@@ -1,331 +1,162 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <script>
+// Signed in? The lobby opens only after an access code (index.html sets the pass).
 if (sessionStorage.getItem('dynamic-memory-gate-pass') !== '1') {
   window.location.replace('index.html');
 }
 </script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<title>Cognitivo Gym · Training Modes</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-
-/* Fixed to the viewport rather than height:100vh — 100vh recalculates
-   whenever a mobile/VR browser's UI chrome shows or hides, and reacting
-   to that recalculation is what causes a page to drift on its own.
-   Fixed positioning removes the dependency entirely. */
-html,body{
-  height:100%;
-  overflow:hidden;
-  background:#000;
-  user-select:none;-webkit-user-select:none;
-  touch-action:manipulation;
-}
-body{
-  font-family:Arial,Helvetica,sans-serif;
-  color:#fff;
-}
-
-/* True black, not a dark gradient — same solid background as every
-   other page in this flow, on desktop or in a VR headset. */
-#stage{
-  position:fixed;
-  inset:0;
-  overflow:hidden;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:24px;
-  background:#000;
-}
-
-#panel{
-  position:relative;
-  z-index:2;
-  width:100%;
-  max-width:820px;
-  max-height:100%;
-  overflow-y:auto;
-  text-align:center;
-}
-
-/* ── La marca ───────────────────────────────────────────────────
-   Las letras entran una detras de otra, escritas una por span en el
-   HTML en vez de partidas con JavaScript: asi entran aunque el guion
-   tarde, y en un visor tarda.
-
-   EL FONDO SE QUEDA NEGRO. Arriba esta escrito por que, y vale mas
-   que cualquier adorno: es el mismo negro que todas las paginas de
-   este flujo, en pantalla y dentro de un visor. En la puerta hay
-   manchas de color que se mueven; aqui no, a proposito. Lo que da
-   el golpe es la entrada, no el fondo. */
-.arena-title{
-  font-family:'Bebas Neue',Arial,Helvetica,sans-serif;
-  font-size:clamp(2rem,6.2vw,3.6rem);
-  font-weight:400;
-  font-style:normal;
-  letter-spacing:.02em;
-  line-height:1;
-  text-transform:uppercase;
-  margin:28px 0 6px;
-  padding:0 6px;
-}
-.arena-title .w{display:inline-block;white-space:nowrap}
-.arena-title .w+.w{margin-left:.3em}
-.arena-title .g{color:#f37418}
-.arena-title i{font-style:normal;display:inline-block;opacity:0;
-  transform:translateY(.45em) scale(.92);
-  animation:letra .55s cubic-bezier(.2,.8,.25,1) forwards}
-@keyframes letra{to{opacity:1;transform:translateY(0) scale(1)}}
-
-/* Y ya dentro, late. Solo el resplandor: nada salta mientras
-   alguien escoge en que entrenar. */
-.arena-title{animation:aliento 4.5s ease-in-out 1.2s infinite}
-@keyframes aliento{
-  0%,100%{text-shadow:0 0 24px rgba(243,116,24,.38),0 0 54px rgba(124,58,237,.16)}
-  50%    {text-shadow:0 0 38px rgba(243,116,24,.62),0 0 92px rgba(124,58,237,.3)}}
-
-.arena-sub{
-  font-size:clamp(.78rem,2.2vw,1rem);
-  font-weight:600;
-  letter-spacing:.04em;
-  text-transform:none;
-  color:#c6bcd8;
-  margin-bottom:26px;
-  opacity:0;
-  animation:entra .7s ease-out .95s forwards;
-}
-@keyframes entra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-
-/* Las tarjetas suben detras, en orden. Cada grupo con su retraso,
-   puesto en el marcado: son seis, no sesenta. */
-.group-label,.quarter-card,.rit-card,footer,.school-tag{
-  opacity:0;animation:entra .6s ease-out forwards}
-
-@media(prefers-reduced-motion:reduce){
-  .arena-title{animation:none !important;text-shadow:0 0 30px rgba(243,116,24,.4)}
-  .arena-title i,.arena-sub,.group-label,.quarter-card,.rit-card,footer,.school-tag{
-    animation:none !important;opacity:1 !important;transform:none !important}
-}
-
-/* Section heading — the parts are genuinely different kinds of
-   training, so they are grouped rather than presented as one
-   undifferentiated grid of buttons. */
-.group-label{
-  font-size:.6rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase;
-  color:#5c5468;margin:0 auto 10px;max-width:640px;text-align:left;padding-left:4px;
-}
-
-/* Individual quarter cards — standalone practice for any one of the
-   memory games. */
-.quarter-grid{
-  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
-  max-width:640px;margin:0 auto 26px;
-}
-.quarter-card{
-  display:block;text-decoration:none;padding:14px 12px;border-radius:14px;
-  border:1.5px solid rgba(124,58,237,.35);background:rgba(124,58,237,.08);
-  text-align:left;transition:background .12s,border-color .12s,transform .08s;
-}
-.quarter-card:active{transform:scale(.97);background:rgba(124,58,237,.16)}
-.quarter-num{
-  font-size:.62rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;
-  color:#a855f7;margin-bottom:4px;
-}
-.quarter-name{
-  font-size:.98rem;font-weight:900;font-style:italic;letter-spacing:.01em;
-  text-transform:uppercase;color:#fff;margin-bottom:4px;line-height:1.1;
-}
-
-/* Ritnome is reaction training, not memory — its own card, in its
-   own color, so the difference reads at a glance. */
-.coach-link{display:block;width:max-content;margin:-12px auto 22px;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:#9aa3b2;font-size:.66rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
-.rit-card{
-  display:block;text-decoration:none;padding:16px 14px;border-radius:14px;
-  border:1.5px solid rgba(0,229,255,.4);background:rgba(0,229,255,.08);
-  text-align:left;max-width:640px;margin:0 auto 26px;
-  transition:background .12s,transform .08s;
-}
-.rit-card+.rit-card{margin-top:-16px}
-.rit-card:active{transform:scale(.98);background:rgba(0,229,255,.16)}
-.rit-num{font-size:.62rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#00e5ff;margin-bottom:4px}
-.rit-name{font-size:.98rem;font-weight:900;font-style:italic;text-transform:uppercase;color:#fff;line-height:1.1}
-.rit-note{font-size:.68rem;color:#7d8ba3;margin-top:5px}
-
-/* Standings covers both products, so it sits on its own rather
-   than inside either group. */
-.standings-card{
-  display:block;text-decoration:none;padding:15px 14px;border-radius:14px;
-  border:1.5px solid rgba(255,211,90,.4);background:rgba(255,211,90,.07);
-  max-width:640px;margin:0 auto 6px;text-align:left;
-  transition:background .12s,transform .08s;
-}
-.standings-card:active{transform:scale(.98);background:rgba(255,211,90,.14)}
-.standings-name{font-size:.95rem;font-weight:900;font-style:italic;text-transform:uppercase;color:#fff}
-.standings-note{font-size:.68rem;color:#8a7d5f;margin-top:4px}
-
-footer{
-  margin-top:24px;
-  font-size:.72rem;
-  color:#6b5d52;
-  letter-spacing:.02em;
-}
-.school-tag{display:inline-block;margin:12px auto 18px;padding:8px 18px;border-radius:999px;background:rgba(0,229,255,.08);border:1.5px solid rgba(0,229,255,.45);color:#fff;font-size:.95rem;font-weight:800;letter-spacing:.03em}
-.school-tag[hidden]{display:none}
-
-#soundToggle{
-  position:fixed;top:14px;right:14px;z-index:30;width:42px;height:42px;border-radius:50%;
-  border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.45);color:#fff;font-size:1rem;
-  cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);
-}
-#exitHubBtn{
-  position:fixed;top:14px;left:14px;z-index:30;padding:8px 16px;border-radius:999px;
-  border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.45);color:#fff;font-size:.78rem;
-  font-weight:900;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(4px);
-}
-#switchProgramBtn{
-  position:fixed;top:56px;left:14px;z-index:30;padding:8px 14px;border-radius:999px;
-  border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.45);color:#fff;font-size:.72rem;
-  font-weight:900;letter-spacing:.04em;cursor:pointer;backdrop-filter:blur(4px);
-}
-/* each game card in its game's color (as on its start screen): Reaction Speed gold, Reactific green, Swipe It red, Encadena orchid */
-.rit-card.g-rt{border-color:rgba(255,138,61,.6);background:rgba(255,138,61,.1)}
-.rit-card.g-rt .rit-num{color:#ff8a3d}
-.rit-card.g-rs{border-color:rgba(255,196,0,.55);background:rgba(255,196,0,.09)}
-.rit-card.g-rs .rit-num{color:#ffc400}
-.rit-card.g-rf{border-color:rgba(0,217,165,.55);background:rgba(0,217,165,.09)}
-.rit-card.g-rf .rit-num{color:#00D9A5}
-.rit-card.g-mr{border-color:rgba(232,121,249,.55);background:rgba(232,121,249,.09)}
-.rit-card.g-mr .rit-num{color:#e879f9}
-.rit-card.g-zn{border-color:rgba(56,189,248,.55);background:rgba(56,189,248,.09)}
-.rit-card.g-zn .rit-num{color:#38bdf8}
-.rit-card.g-zr{border-color:rgba(251,113,133,.55);background:rgba(251,113,133,.09)}
-.rit-card.g-zr .rit-num{color:#fb7185}
-.rit-card.g-sw{border-color:rgba(255,43,61,.55);background:rgba(255,43,61,.09)}
-.rit-card.g-sw .rit-num{color:#ff2b3d}
-/* ── PHONES ONLY (600 px wide and narrower): tablets never see these rules ── */
-@media (max-width:600px){
-  #stage{align-items:flex-start;padding:108px 14px 84px}
-}
-</style>
-<!-- The player: one name for every game (see jugador.js) -->
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>Gostar Arcade · Lobby</title>
+<meta name="theme-color" content="#0B0F2A">
+<link rel="icon" type="image/svg+xml" href="brand/gostar-arcade-mark.svg">
+<link rel="stylesheet" href="arcade.css">
+<!-- The player: one name for every game (see jugador.js). Same settings as before the rebrand. -->
 <script>window.JUGADOR={modo:'hub',hub:'dynamic-hub.html',escuela:'hoop-school',categoria:'ritnome-category',tablas:['dynamic_memory_quarter_standings','hooporia_4qtr_standings']};</script>
 <script src="jugador.js"></script>
+<script src="arcade-records.js"></script>
 </head>
-<body>
-<button id="soundToggle" aria-label="Toggle sound" title="Toggle beat sound">🔊</button>
-<button id="exitHubBtn" type="button">Exit →</button>
-<button id="switchProgramBtn" type="button">🔄 Switch Code</button>
-
-<div id="stage">
-  <div id="panel">
-    <h1 class="arena-title" aria-label="Cognitivo Gym"><span class="w"><i style="animation-delay:90ms">C</i><i style="animation-delay:138ms">O</i><i style="animation-delay:186ms">G</i><i style="animation-delay:234ms">N</i><i style="animation-delay:282ms">I</i><i style="animation-delay:330ms">T</i><i style="animation-delay:378ms">I</i><i style="animation-delay:426ms">V</i><i style="animation-delay:474ms">O</i></span><span class="w g"><i style="animation-delay:522ms">G</i><i style="animation-delay:570ms">Y</i><i style="animation-delay:618ms">M</i></span></h1>
-    <div class="arena-sub">Train Your Mind. Build Your Skills.</div>
-    <div class="school-tag" id="schoolTag" hidden></div>
-
-    <div class="group-label" style="animation-delay:1.05s">Reaction Velocity</div>
-    <a class="rit-card g-rt" href="ritnome-congas.html" style="animation-delay:1.08s">
-      <div class="rit-num">🥁 Ritnome</div>
-      <div class="rit-name">Conga warm-up · any BPM</div>
-      <div class="rit-note">Our congas at your Ritnome BPM — raise or lower it like a metronome. Clap, march or tap along before you play.</div>
-    </a>
-    <a class="rit-card g-rs" href="vr-reaction-speed.html" style="animation-delay:1.12s">
-      <div class="rit-num">⚡ Ritnome BPM</div>
-      <div class="rit-name">The tap test &amp; the swipe test · 10 or 25 · your own BPM</div>
-      <div class="rit-note">Tap the targets to measure your BPM, and watch your progress. Every game starts at it. New: the swipe test — swipe each arrow the way it points, scored hit by hit.</div>
-    </a>
-    <a class="rit-card g-zn" href="vr-zona.html" style="animation-delay:1.16s">
-      <div class="rit-num">🎯 Zona</div>
-      <div class="rit-name">The 2-1-2 zone at your own beat · 10 or 25</div>
-      <div class="rit-note">One spot lights up on every beat at your Ritnome BPM — tap it in time. Each hit +1, each miss 1 off: your score out of 10 or 25.</div>
-    </a>
-    <a class="rit-card g-zr" href="vr-zona-roja.html" style="animation-delay:1.20s">
-      <div class="rit-num">🟥 Zona Roja</div>
-      <div class="rit-name">The 2-1-2 zone · tap only the red · 10 or 25</div>
-      <div class="rit-note">A spot lights up on every beat at your Ritnome BPM — red or another color. Tap only the red: +1. Touch another color, miss or come late: 1 off.</div>
-    </a>
-    <a class="rit-card g-mr" href="vr-encadena.html" style="animation-delay:1.24s">
-      <div class="rit-num">⛓️ Encadena</div>
-      <div class="rit-name">The 2-1-2 zone chain · Easy or Full</div>
-      <div class="rit-note">Watch the chain light up at your Ritnome BPM, then repeat it back. Every round adds one more.</div>
-    </a>
-    <!-- Coach View: opens only with a Coach code (no rankings for kids) -->
-    <a class="coach-link" href="https://hooporia.mobi/coach.html?from=cognogym">🧑‍🏫 Coach View</a>
-    <a class="rit-card g-rf" href="vr-reactific.html" style="animation-delay:1.32s">
-      <div class="rit-num">🔴 Reactific</div>
-      <div class="rit-name">Tap only on red</div>
-      <div class="rit-note">Plays at your Ritnome BPM. Included with your access.</div>
-    </a>
-    <a class="rit-card g-sw" href="vr-swipe-it.html" style="animation-delay:1.36s">
-      <div class="rit-num">👆 Swipe It</div>
-      <div class="rit-name">Flash · remember · swipe</div>
-      <div class="rit-note">An arrow flashes once at your Ritnome BPM, in a new spot — swipe where it was, the way it pointed.</div>
-    </a>
-
-    <div class="group-label" style="animation-delay:1.4s">Memory Basketball</div>
-    <div class="quarter-grid">
-      <a class="quarter-card" href="dynamic-memory-recall.html" style="animation-delay:1.47s">
-        <div class="quarter-num">Q1</div>
-        <div class="quarter-name">Recall</div>
-      </a>
-      <a class="quarter-card" href="dynamic-memory-recognition.html" style="animation-delay:1.54s">
-        <div class="quarter-num">Q2</div>
-        <div class="quarter-name">Recognition</div>
-      </a>
-    </div>
-
-    <footer style="animation-delay:1.6s">Gostar Digital LLC</footer>
+<body class="ga">
+<header class="ga-top">
+  <img class="logo" src="brand/gostar-arcade-header-web.svg" alt="Gostar Arcade" width="186" height="92">
+  <div class="sp"></div>
+  <div class="ga-lang" role="group" aria-label="Idioma / Language">
+    <button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button>
   </div>
-</div>
+</header>
+
+<main class="ga-wrap">
+  <section class="ga-hero ga-in">
+    <div class="ga-tag" data-t="tag"></div>
+    <h1 data-t="h1" data-html="1"></h1>
+    <div class="ga-who"><span id="schoolTag" hidden></span>
+      <button class="ga-pill" type="button" id="switchProgramBtn" data-t="switch"></button>
+      <button class="ga-pill" type="button" id="exitHubBtn" data-t="exit"></button></div>
+  </section>
+
+  <section class="ga-stats ga-in" aria-label="Stats">
+    <div class="ga-stat"><b id="stGames">0</b><span data-t="stGames"></span></div>
+    <div class="ga-stat"><b id="stBest">0</b><span data-t="stBest"></span></div>
+    <div class="ga-stat"><b id="stAch">0</b><span data-t="stAch"></span></div>
+  </section>
+
+  <div class="ga-h2"><h2 data-t="games"></h2><small data-t="gamesNote"></small></div>
+  <nav class="ga-tabs" id="tabs" aria-label="Categories"></nav>
+  <section class="ga-grid" id="grid"></section>
+
+  <div class="ga-h2"><h2 data-t="ach"></h2><small id="achCount"></small></div>
+  <section class="ga-ach" id="ach"></section>
+
+  <div class="ga-h2"><h2 data-t="more"></h2></div>
+  <section class="ga-cards">
+    <div class="ga-card">
+      <h3 data-t="lbH"></h3>
+      <p data-t="lbP"></p>
+      <!-- Leaderboards live in Coach View and open only with a coach code: no rankings on players' screens. -->
+      <a class="ga-link" href="https://hooporia.mobi/coach.html?from=cognogym" data-t="lbA"></a>
+    </div>
+    <div class="ga-card">
+      <h3 data-t="wuH"></h3>
+      <p data-t="wuP"></p>
+      <a class="ga-link" href="ritnome-congas.html" data-t="wuA"></a>
+    </div>
+  </section>
+
+  <footer class="ga-foot" data-t="foot"></footer>
+</main>
 
 <script>
 (function(){
-var soundBtn=document.getElementById('soundToggle');
-var muted=false;
+  var A = window.ARCADE;
+  var T = {
+    es: { tag:'JUEGA. RETA. REPITE.', h1:'Elige tu juego. <em>Supera tu récord.</em>', switch:'Cambiar código', exit:'Salir',
+          stGames:'Partidas', stBest:'Récords', stAch:'Logros', games:'Juegos', gamesNote:'8 juegos · 3 categorías', all:'Todos',
+          ach:'Logros', more:'Más', play:'Jugar', best:'Récord', noBest:'Sin récord aún', plays:'partidas', play1:'partida', level:'Nivel', pts:'pts',
+          lbH:'Tablas de posiciones', lbP:'Las tablas del programa están en Coach View y se abren con el código del coach. En la pantalla del jugador solo aparecen sus propios récords.', lbA:'Abrir Coach View',
+          wuH:'Calentamiento de conga', wuP:'Las congas de Ritnome a tu propio ritmo. Sube o baja el tempo antes de jugar.', wuA:'Abrir calentamiento',
+          foot:'Gostar Arcade · un estudio de Gostar Digital LLC', switchQ:'¿Cambiar a otra escuela o código? Necesitarás un código nuevo para volver a entrar.' },
+    en: { tag:'PLAY. CHALLENGE. REPEAT.', h1:'Pick your game. <em>Beat your best.</em>', switch:'Switch code', exit:'Exit',
+          stGames:'Games played', stBest:'Personal bests', stAch:'Achievements', games:'Games', gamesNote:'8 games · 3 categories', all:'All',
+          ach:'Achievements', more:'More', play:'Play', best:'Best', noBest:'No best yet', plays:'plays', play1:'play', level:'Level', pts:'pts',
+          lbH:'Leaderboards', lbP:'Program leaderboards live in Coach View and open with a coach code. Players only see their own bests.', lbA:'Open Coach View',
+          wuH:'Conga warm-up', wuP:'Ritnome congas at your own beat. Raise or lower the tempo before you play.', wuA:'Open warm-up',
+          foot:'Gostar Arcade · a Gostar Digital LLC studio', switchQ:'Switch to a new school or code? You will need a new access code to get back in.' }
+  };
+  function lang(){ try { return localStorage.getItem('rs-lang') === 'en' ? 'en' : 'es' } catch(e){ return 'es' } }
+  function t(k){ return T[lang()][k] }
+  var cat = 'all';
 
-soundBtn.addEventListener('click',function(e){
-  e.stopPropagation();
-  muted=!muted;
-  soundBtn.textContent=muted?'🔇':'🔊';
-  soundBtn.style.opacity=muted?'.55':'1';
-});
+  function bestText(g, rec){
+    if (!rec || !rec.plays) return '<span class="ga-best none">' + t('noBest') + '</span>';
+    var v = g.metric === 'level' ? t('level') + ' ' + rec.best : rec.best + ' ' + t('pts');
+    return '<span class="ga-best">' + t('best') + ': ' + v + ' · ' + rec.plays + ' ' + t(rec.plays === 1 ? 'play1' : 'plays') + '</span>';
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c] }) }
 
-// Shows whose access this is — useful on a shared classroom device
-// where the last person's code may still be the one in session.
-var school=sessionStorage.getItem('hoop-school');
-if(school){ var cat=sessionStorage.getItem('ritnome-category'); var st=document.getElementById('schoolTag'); st.textContent='🏫 '+school+(cat?' · '+cat:''); st.hidden=false; }
+  function render(){
+    var L = lang(); document.documentElement.lang = L;
+    [].forEach.call(document.querySelectorAll('[data-t]'), function(el){
+      var v = t(el.getAttribute('data-t')); if (el.getAttribute('data-html')) el.innerHTML = v; else el.textContent = v;
+    });
+    [].forEach.call(document.querySelectorAll('[data-lang]'), function(b){ b.setAttribute('aria-pressed', String(b.dataset.lang === L)) });
 
-// Exits the product entirely — clears every pass so the next visit
-// genuinely requires the access code again, rather than silently
-// letting a stale session back in. All parts are cleared together,
-// since one code opened all of them.
-function clearAccess(){
-  ['dynamic-memory-gate-pass','dynamic-memory-standings-gate-pass',
-   'ritnome-gate-pass','ritnome-standings-gate-pass',
-   'hoop-license','ritnome-license',
-   'hoop-school','ritnome-school'].forEach(function(k){
-    sessionStorage.removeItem(k);
+    var r = A.records(), games = r.games || {};
+    // category tabs
+    var tabs = document.getElementById('tabs'); tabs.innerHTML = '';
+    [['all', t('all')]].concat(Object.keys(A.CATS).map(function(k){ return [k, A.CATS[k][L]] })).forEach(function(c){
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = c[1]; b.setAttribute('aria-pressed', String(cat === c[0]));
+      b.onclick = function(){ cat = c[0]; render() }; tabs.appendChild(b);
+    });
+    // game tiles
+    var grid = document.getElementById('grid'); grid.innerHTML = '';
+    Object.keys(A.GAMES).forEach(function(id){
+      var g = A.GAMES[id]; if (cat !== 'all' && g.cat !== cat) return;
+      var a = document.createElement('a'); a.className = 'ga-game ga-in'; a.href = g.page; a.dataset.cat = g.cat; a.dataset.game = id;
+      a.innerHTML = '<span class="cat">' + esc(A.CATS[g.cat][L]) + '</span><h3>' + esc(g[L]) + '</h3><p>' + esc(g.d[L]) + '</p>' +
+        '<div class="row">' + bestText(g, games[id]) + '<span class="ga-play">' + t('play') + '</span></div>';
+      grid.appendChild(a);
+    });
+    // stats
+    var ids = Object.keys(games).filter(function(k){ return A.GAMES[k] });
+    document.getElementById('stGames').textContent = String(r.total || 0);
+    document.getElementById('stBest').textContent = String(ids.filter(function(k){ return games[k].best > 0 }).length);
+    var on = A.unlocked();
+    document.getElementById('stAch').textContent = on.length + '/' + A.ACH.length;
+    document.getElementById('achCount').textContent = on.length + ' / ' + A.ACH.length;
+    // achievements
+    var ach = document.getElementById('ach'); ach.innerHTML = '';
+    A.ACH.forEach(function(x){
+      var d = document.createElement('div'); var got = on.indexOf(x.id) >= 0;
+      d.className = 'ga-badge' + (got ? ' on' : '');
+      d.innerHTML = '<i aria-hidden="true">' + esc(x.icon) + '</i><div><b>' + esc(x[L]) + '</b><small>' + esc(L === 'es' ? x.des : x.den) + '</small></div>';
+      d.setAttribute('aria-label', x[L] + (got ? ' ✓' : ''));
+      ach.appendChild(d);
+    });
+  }
+
+  [].forEach.call(document.querySelectorAll('[data-lang]'), function(b){
+    b.addEventListener('click', function(){ try { localStorage.setItem('rs-lang', b.dataset.lang) } catch(e){} render() });
   });
-}
 
-document.getElementById('exitHubBtn').addEventListener('click',function(){
-  clearAccess();
-  window.location.href='index.html';
-});
+  // Whose access this is — useful on a shared classroom device.
+  var school = sessionStorage.getItem('hoop-school');
+  if (school) { var c = sessionStorage.getItem('ritnome-category'); var st = document.getElementById('schoolTag'); st.textContent = '🏫 ' + school + (c ? ' · ' + c : ''); st.hidden = false }
 
-// The one visible way to deliberately back out and enter a different
-// code, without needing any browser or settings knowledge at all. A
-// confirm dialog guards against an accidental tap locking someone
-// out of the game with no new code in hand yet.
-document.getElementById('switchProgramBtn').addEventListener('click',function(){
-  if(!confirm('Switch to a new school or code? You\'ll need a new access code to get back in.'))return;
-  clearAccess();
-  window.location.href='index.html';
-});
+  // Exit clears every pass, so the next visit needs the access code again.
+  function clearAccess(){
+    ['dynamic-memory-gate-pass','dynamic-memory-standings-gate-pass','ritnome-gate-pass','ritnome-standings-gate-pass',
+     'hoop-license','ritnome-license','hoop-school','ritnome-school'].forEach(function(k){ sessionStorage.removeItem(k) });
+  }
+  document.getElementById('exitHubBtn').addEventListener('click', function(){ clearAccess(); window.location.href = 'index.html' });
+  document.getElementById('switchProgramBtn').addEventListener('click', function(){
+    if (!confirm(t('switchQ'))) return; clearAccess(); window.location.href = 'index.html';
+  });
+
+  render();
+  // Coming back from a game (back button / bfcache): show the newest records.
+  addEventListener('pageshow', render);
 })();
 </script>
 </body>

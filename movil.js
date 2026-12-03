@@ -3,7 +3,7 @@
    Same file in reaction-velocity and cognitivo-gym-paradiso.
 
    Ways in:
-     • a Reaction Velocity code (vreaction.com sign-in) or a Cognitivo Gym
+     • a Reaction Velocity code (vreaction.com sign-in) or a Gostar Arcade
        code: the games sit on that hub, on any device — tablet or phone;
      • a Reaction Mobile code (mobile.html): phones only, upright only,
        with their own hub (mobile-hub.html).
@@ -31,7 +31,7 @@
   // Which sign-in: a Reaction Mobile code wins if both are present on this device.
   M.mode = ss0('rm-gate-pass') === '1' ? 'mobile' : ss0('reaction-velocity-gate-pass') === '1' ? 'rv' : ss0('ritnome-gate-pass') === '1' ? 'gym' : '';
   var K = M.mode === 'mobile' ? { hub: 'mobile-hub.html', school: 'rm-school', cat: 'rm-category' }
-        : M.mode === 'gym'    ? { hub: 'dynamic-hub.html', school: 'ritnome-school', cat: 'ritnome-category' }      // Cognitivo Gym
+        : M.mode === 'gym'    ? { hub: 'dynamic-hub.html', school: 'ritnome-school', cat: 'ritnome-category' }      // Gostar Arcade
         :                       { hub: 'reaction-velocity.html', school: 'reaction-velocity-school', cat: 'reaction-velocity-category' };
   M.HUB = K.hub;
 
@@ -150,12 +150,12 @@
     document.querySelectorAll('a[href="mobile-hub.html"]').forEach(function(a){ a.setAttribute('href', M.HUB) });
     // Encadena replaced The Fortress on both sites: no Fortress button anywhere
     document.querySelectorAll('a[href="vr-fortress.html"]').forEach(function(a){ a.remove() });
-    // Zona and Zona Roja: Cognitivo Gym and vreaction.com (not the phone site)
+    // Zona and Zona Roja: Gostar Arcade and vreaction.com (not the phone site)
     if (M.mode !== 'gym' && M.mode !== 'rv') document.querySelectorAll('a[href="vr-zona.html"],a[href="vr-zona-roja.html"]').forEach(function(a){ a.remove() });
     // vreaction.com: Reactific is off its hub, so no Reactific button in its games
     if (M.mode === 'rv') document.querySelectorAll('a.switcher-btn[href="vr-reactific.html"]').forEach(function(a){ a.remove() });
-    // Cognitivo Gym calls its tap test Ritnome BPM
-    if (M.mode === 'gym') document.querySelectorAll('a.switcher-btn[href="vr-reaction-speed.html"]').forEach(function(a){ a.innerHTML = 'Ritnome<br>BPM' });
+    // Gostar Arcade calls its tap test Tempo BPM
+    if (M.mode === 'gym') document.querySelectorAll('a.switcher-btn[href="vr-reaction-speed.html"]').forEach(function(a){ a.innerHTML = 'Tempo' });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hubLinks); else hubLinks();
 })();

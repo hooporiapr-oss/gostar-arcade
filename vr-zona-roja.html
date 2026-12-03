@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script src="arcade-records.js"></script>
+<link rel="icon" type="image/svg+xml" href="brand/gostar-arcade-mark.svg">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Zona Roja | Reaction Velocity</title>
+<title>Zona Roja · Gostar Arcade</title>
 <!-- ZONA ROJA — Zona with Reactific's rule: tap only the red. Encadena's five spots
-     in the 2-1-2 zone; on every beat, at the player's Ritnome BPM, one spot lights up:
+     in the 2-1-2 zone; on every beat, at the player's Tempo BPM, one spot lights up:
      red, or another color (blue, green, orange, yellow, purple — it keeps changing).
      Red: tap it before the next beat → a hit, +1. Wrong spot or too late → 1 off.
      Any other color: leave it. Tapping a spot while it shows → 1 off. Letting it pass costs nothing.
@@ -111,7 +113,7 @@ html,body{height:100%;background:#000;color:#fff;font-family:Arial,sans-serif;ov
 </style>
 <!-- The player: one name for every game (see jugador.js) -->
 <script>(function(){var g=function(k){try{return sessionStorage.getItem(k)==='1'}catch(e){return false}};
-  // which sign-in: Reaction Mobile (phones), Reaction Velocity (vreaction.com) or Cognitivo Gym
+  // which sign-in: Reaction Mobile (phones), Reaction Velocity (vreaction.com) or Gostar Arcade
   var k=g('rm-gate-pass')?['mobile-hub.html','rm-']:g('reaction-velocity-gate-pass')?['reaction-velocity.html','reaction-velocity-']:['dynamic-hub.html','ritnome-'];
   window.JUGADOR={modo:'juego',aqui:true,hub:k[0],escuela:k[1]+'school',categoria:k[1]+'category',tablas:['vr_mobile_standings','vr_reaction_speed_standings','vr_reactific_standings','dynamic_memory_quarter_standings'],lista:{url:'https://sdaphocueugzfvjovuxd.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNkYXBob2N1ZXVnemZ2am92dXhkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2MjQyMDgsImV4cCI6MjA5OTIwMDIwOH0.pDAzf4P6dD9eNEBlnP95SdF5BI-R84-Rdc0vKzYcn7M'}}})();</script>
 <script src="jugador.js"></script>
@@ -130,7 +132,7 @@ html,body{height:100%;background:#000;color:#fff;font-family:Arial,sans-serif;ov
   <div class="nTabs" role="tablist"><button type="button" role="tab" id="n10">10</button><button type="button" role="tab" id="n25">25</button></div>
   <div class="speed-label" data-t="speedLbl">Speed</div>
   <div class="speed-row">
-    <a class="speed-btn free" id="goRS" href="vr-reaction-speed.html" data-t="goRS" style="display:none">⚡ Play Ritnome BPM first</a>
+    <a class="speed-btn free" id="goRS" href="vr-reaction-speed.html" data-t="goRS" style="display:none">⚡ Play Tempo BPM first</a>
     <label class="bpm-box locked" id="bpmBox"><button type="button" class="bpm-step" id="bpmDown" aria-label="Slower" disabled>−</button><input id="bpmInput" type="number" inputmode="numeric" min="10" max="300" placeholder="—" disabled aria-label="Speed in BPM"><button type="button" class="bpm-step" id="bpmUp" aria-label="Faster" disabled>+</button><span>BPM</span><small id="bpmNote"></small></label>
   </div>
   <input type="text" id="playerNameInputMain" class="name-input" maxlength="20" placeholder="Your name" autocomplete="off" style="max-width:320px;margin:8px auto">
@@ -163,7 +165,7 @@ html,body{height:100%;background:#000;color:#fff;font-family:Arial,sans-serif;ov
   <div class="btns top">
     <button class="go" id="againBtn" type="button" data-t="again">Play again</button>
     <button class="btn2" id="nextPlayerBtn" type="button" data-t="nextp">Next Player</button>
-    <a class="btn2" href="mobile-hub.html">← THE HUB</a>
+    <a class="btn2" href="mobile-hub.html">← LOBBY</a>
   </div>
   <div class="card"><h3 data-t="tapsT">Tap by tap</h3><div class="taps" id="tapList"></div></div>
   <div class="card"><h3 id="progT">My Progress · Zona Roja</h3><div id="prog"></div></div>
@@ -172,25 +174,25 @@ html,body{height:100%;background:#000;color:#fff;font-family:Arial,sans-serif;ov
 <script>
 var $=function(id){return document.getElementById(id)};
 var TX={
-  es:{hint:function(n){return 'En cada pulso, a tu BPM Ritnome, se enciende un lugar de la zona 2-1-2. Toca SOLO el rojo antes del próximo pulso: +1. Otro color: ¡no lo toques! Tocar otro color, un lugar equivocado o llegar tarde: 1 menos. '+n+' rojos — tu puntuación es de '+n+'.'},
-      start:'▶ Empezar',speedLbl:'Velocidad',name:'Tu nombre',hub:'← EL HUB',exit:'← Salir',newp:'Nuevo jugador',goRS:'⚡ Juega Ritnome BPM primero',
-      noRS:'aún no hay Ritnome BPM — juégalo primero',fromRS:'tu velocidad viene de Ritnome BPM',mine:'tu velocidad · − / + o escribe cualquier velocidad',rsNote:'tu BPM Ritnome · − / + o escribe cualquier velocidad',
+  es:{hint:function(n){return 'En cada pulso, a tu BPM Tempo, se enciende un lugar de la zona 2-1-2. Toca SOLO el rojo antes del próximo pulso: +1. Otro color: ¡no lo toques! Tocar otro color, un lugar equivocado o llegar tarde: 1 menos. '+n+' rojos — tu puntuación es de '+n+'.'},
+      start:'▶ Empezar',speedLbl:'Velocidad',name:'Tu nombre',hub:'← INICIO',exit:'← Salir',newp:'Nuevo jugador',goRS:'⚡ Juega Tempo BPM primero',
+      noRS:'aún no hay Tempo BPM — juégalo primero',fromRS:'tu velocidad viene de Tempo BPM',mine:'tu velocidad · − / + o escribe cualquier velocidad',rsNote:'tu BPM Tempo · − / + o escribe cualquier velocidad',
       targets:'rojos',score:'Puntos',reds:'Rojos',nrTaps:'toques en otro color',of:'de',lab:function(n){return 'Puntuación · de '+n},hits:'aciertos',misses:'fallos',at:'a',bpmHits:'BPM de los aciertos',
       tapsT:'Toque por toque',prog:function(n){return 'Mi progreso · Zona Roja · '+n},again:'Jugar otra vez',nextp:'Siguiente jugador',
       first:'PRIMERA MARCA',firstSub:'la que hay que superar la próxima vez',pb:'¡NUEVO RÉCORD PERSONAL!',was:'tu mejor era',best:'Tu mejor puntuación:',
       againLine:'Juega otra vez para empezar tu línea de progreso.',wrong:'otro lugar',late:'tarde',notRed:'no era rojo'},
-  en:{hint:function(n){return 'On every beat, at your Ritnome BPM, one spot of the 2-1-2 zone lights up. Tap ONLY the red before the next beat: +1. Any other color: don’t touch it! Tapping another color, a wrong spot or too late: 1 off. '+n+' reds — your score is out of '+n+'.'},
-      start:'▶ Start',speedLbl:'Speed',name:'Your name',hub:'← THE HUB',exit:'← Exit',newp:'New player',goRS:'⚡ Play Ritnome BPM first',
-      noRS:'no Ritnome BPM yet — play it first',fromRS:'your speed comes from Ritnome BPM',mine:'your speed · − / + or type any speed',rsNote:'your Ritnome BPM · − / + or type any speed',
+  en:{hint:function(n){return 'On every beat, at your Tempo BPM, one spot of the 2-1-2 zone lights up. Tap ONLY the red before the next beat: +1. Any other color: don’t touch it! Tapping another color, a wrong spot or too late: 1 off. '+n+' reds — your score is out of '+n+'.'},
+      start:'▶ Start',speedLbl:'Speed',name:'Your name',hub:'← LOBBY',exit:'← Exit',newp:'New player',goRS:'⚡ Play Tempo BPM first',
+      noRS:'no Tempo BPM yet — play it first',fromRS:'your speed comes from Tempo BPM',mine:'your speed · − / + or type any speed',rsNote:'your Tempo BPM · − / + or type any speed',
       targets:'reds',score:'Score',reds:'Reds',nrTaps:'taps on another color',of:'of',lab:function(n){return 'Score · out of '+n},hits:'hits',misses:'misses',at:'at',bpmHits:'BPM of the hits',
       tapsT:'Tap by tap',prog:function(n){return 'My Progress · Zona Roja · '+n},again:'Play again',nextp:'Next Player',
       first:'FIRST MARK SET',firstSub:'the one to beat next time',pb:'NEW PERSONAL BEST!',was:'your best was',best:'Your best score:',
       againLine:'Play again to start your progress line.',wrong:'wrong spot',late:'late',notRed:'not red'}
 };
 var LANG='es'; try{if(localStorage.getItem('rs-lang')==='en')LANG='en'}catch(e){}
-// vreaction.com: the speed comes from Reaction Speed; Cognitivo Gym calls it Ritnome BPM
+// vreaction.com: the speed comes from Reaction Speed; Gostar Arcade calls it Tempo BPM
 if(MOVIL.mode!=='gym'){['es','en'].forEach(function(l){Object.keys(TX[l]).forEach(function(k){
-  var w=function(x){return String(x).replace(/tu BPM Ritnome/g,'tu BPM de Reaction Speed').replace(/your Ritnome BPM/g,'your Reaction Speed BPM').replace(/Ritnome BPM/g,'Reaction Speed')};
+  var w=function(x){return String(x).replace(/tu BPM Tempo/g,'tu BPM de Reaction Speed').replace(/your Tempo BPM/g,'your Reaction Speed BPM').replace(/Tempo BPM/g,'Reaction Speed')};
   var v=TX[l][k]; TX[l][k]=typeof v==='function'?(function(f){return function(){return w(f.apply(null,arguments))}})(v):w(v);
 })})}
 function T(k){var v=(TX[LANG]&&TX[LANG][k]);return v!=null?v:(TX.en[k]!=null?TX.en[k]:k)}

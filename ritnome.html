@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="arcade-records.js"></script>
+<link rel="icon" type="image/svg+xml" href="brand/gostar-arcade-mark.svg">
 <!-- One gate for the whole product now. index.html sets every pass,
      so reaching this page at all means access was already granted;
      this guard only catches someone who typed the URL directly. -->
@@ -11,9 +13,9 @@ if (sessionStorage.getItem('ritnome-gate-pass') !== '1') {
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Ritnome Basketball</title>
+<title>Beat Ball · Gostar Arcade</title>
 <style>
-/* -- Ritnome Basketball (embedded, own scope) -- */
+/* -- Beat Ball (embedded, own scope) -- */
 
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:100%;height:100%;background:#000;font-family:Arial,sans-serif;color:#fff;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -134,7 +136,7 @@ html,body{width:100%;height:100%;background:#000;font-family:Arial,sans-serif;co
        between two parts of one product, not a cross-domain link. -->
   <a href="dynamic-hub.html" style="position:fixed;top:16px;right:16px;padding:8px 16px;border:1px solid rgba(255,107,53,.5);background:rgba(255,107,53,.15);color:#fff;font-size:.78rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;cursor:pointer;backdrop-filter:blur(4px);text-decoration:none;z-index:120">🎯 Memory Games</a>
 
-  <div class="rit-sub">Ritnome Basketball<span id="introCat"></span></div>
+  <div class="rit-sub">Beat Ball<span id="introCat"></span></div>
   <div class="rit-rule" id="ritRule">The beat never waits. Tap as many as you can.</div>
 
   <div class="speed-label">Speed</div>

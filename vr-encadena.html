@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script src="arcade-records.js"></script>
+<link rel="icon" type="image/svg+xml" href="brand/gostar-arcade-mark.svg">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Encadena | Reaction Velocity</title>
+<title>Encadena · Gostar Arcade</title>
 <!-- ENCADENA — chain it. The Fortress's chain, played with Swipe It's arrows.
      Five fixed spots in the 2-1-2 zone. Each round the chain lights up, one spot
      per beat at the player's BPM: the spot turns red with an arrow pointing a way.
@@ -112,7 +114,7 @@ html,body{height:100%;background:#000;color:#fff;font-family:Arial,sans-serif;ov
 </style>
 <!-- The player: one name for every game (see jugador.js) -->
 <script>(function(){var g=function(k){try{return sessionStorage.getItem(k)==='1'}catch(e){return false}};
-  // which sign-in: Reaction Mobile (phones), Reaction Velocity (vreaction.com) or Cognitivo Gym
+  // which sign-in: Reaction Mobile (phones), Reaction Velocity (vreaction.com) or Gostar Arcade
   var k=g('rm-gate-pass')?['mobile-hub.html','rm-']:g('reaction-velocity-gate-pass')?['reaction-velocity.html','reaction-velocity-']:['dynamic-hub.html','ritnome-'];
   window.JUGADOR={modo:'juego',aqui:true,hub:k[0],escuela:k[1]+'school',categoria:k[1]+'category',tablas:['vr_mobile_standings','vr_reaction_speed_standings','vr_reactific_standings','dynamic_memory_quarter_standings'],lista:{url:'https://sdaphocueugzfvjovuxd.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNkYXBob2N1ZXVnemZ2am92dXhkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM2MjQyMDgsImV4cCI6MjA5OTIwMDIwOH0.pDAzf4P6dD9eNEBlnP95SdF5BI-R84-Rdc0vKzYcn7M'}}})();</script>
 <script src="jugador.js"></script>
@@ -168,7 +170,7 @@ html,body{height:100%;background:#000;color:#fff;font-family:Arial,sans-serif;ov
   <div class="btns top">
     <button class="go" id="againBtn" type="button" data-t="again">Play again</button>
     <button class="btn2" id="nextPlayerBtn" type="button" data-t="nextp">Next Player</button>
-    <a class="btn2" href="mobile-hub.html">← THE HUB</a>
+    <a class="btn2" href="mobile-hub.html">← LOBBY</a>
   </div>
   <div class="card"><h3 data-t="dots">Round by round</h3><div class="dots" id="dots"></div></div>
   <div class="card"><h3 data-t="prog">My Progress · Encadena</h3><div id="prog"></div></div>
@@ -178,7 +180,7 @@ html,body{height:100%;background:#000;color:#fff;font-family:Arial,sans-serif;ov
 var $=function(id){return document.getElementById(id)};
 var TX={
   es:{hint:'La cadena se enciende en la zona 2-1-2, un lugar rojo por pulso a tu velocidad. Luego repítela en orden. Cada ronda suma uno más. Un error y se acaba.',
-      start:'▶ Empezar · la cadena',speedLbl:'Velocidad',name:'Tu nombre',hub:'← EL HUB',exit:'← Salir',newp:'Nuevo jugador',goRS:'⚡ Juega Reaction Speed primero',
+      start:'▶ Empezar · la cadena',speedLbl:'Velocidad',name:'Tu nombre',hub:'← INICIO',exit:'← Salir',newp:'Nuevo jugador',goRS:'⚡ Juega Reaction Speed primero',
       noRS:'aún no hay Reaction Speed — juégalo primero',fromRS:'tu velocidad viene de Reaction Speed',mine:'tu velocidad · − / + o escribe cualquier velocidad',rsNote:'tu Reaction Speed · − / + o escribe cualquier velocidad',
       easy:'Fácil',full:'Completo',easyNote:'toca los lugares en orden',fullNote:'desliza cada lugar hacia donde apunta su flecha',modeEasy:'fácil',
       chain:'Cadena',watch:'MIRA LA CADENA…',now:'¡AHORA!',stepOf:function(i,n){return i+' de '+n},lab:'Cadena más larga',
@@ -187,7 +189,7 @@ var TX={
       againLine:'Juega otra vez para empezar tu línea de progreso.',ended:'se acabó en el paso',
       'Too slow':'Muy lento','Wrong spot':'Ese no era el lugar','Wrong way':'Dirección equivocada','Too early':'Muy temprano','Swipe, don’t tap':'Desliza, no toques'},
   en:{hint:'The chain lights up in the 2-1-2 zone, one red spot per beat at your speed. Then repeat it back in order. Every round adds one more. One mistake ends it.',
-      start:'▶ Start · the chain',speedLbl:'Speed',name:'Your name',hub:'← THE HUB',exit:'← Exit',newp:'New player',goRS:'⚡ Play Reaction Speed first',
+      start:'▶ Start · the chain',speedLbl:'Speed',name:'Your name',hub:'← LOBBY',exit:'← Exit',newp:'New player',goRS:'⚡ Play Reaction Speed first',
       noRS:'no Reaction Speed yet — play it first',fromRS:'your speed comes from Reaction Speed',mine:'your speed · − / + or type any speed',rsNote:'your Reaction Speed · − / + or type any speed',
       easy:'Easy',full:'Full',easyNote:'tap the spots in order',fullNote:'swipe each spot the way its arrow points',modeEasy:'easy',
       chain:'Chain',watch:'WATCH THE CHAIN…',now:'NOW!',stepOf:function(i,n){return i+' of '+n},lab:'Longest chain',
@@ -197,8 +199,8 @@ var TX={
       'Too slow':'Too slow','Wrong spot':'Wrong spot','Wrong way':'Wrong way','Too early':'Too early','Swipe, don’t tap':'Swipe, don’t tap'}
 };
 var LANG='es'; try{if(localStorage.getItem('rs-lang')==='en')LANG='en'}catch(e){}
-// Cognitivo Gym calls its tap test Ritnome BPM
-if(MOVIL.mode==='gym'){TX.en.goRS='⚡ Play Ritnome BPM first';TX.es.goRS='⚡ Juega Ritnome BPM primero'}
+// Gostar Arcade calls its tap test Tempo BPM
+if(MOVIL.mode==='gym'){TX.en.goRS='⚡ Play Tempo BPM first';TX.es.goRS='⚡ Juega Tempo BPM primero'}
 function T(k){return (TX[LANG]&&TX[LANG][k])||TX.en[k]||k}
 function applyLang(){
   document.documentElement.lang=LANG;
