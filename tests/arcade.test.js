@@ -75,10 +75,61 @@ test('sign-in and access are preserved: same check, same pass keys, lobby still 
   assert.ok(hub.includes('hooporia.mobi/coach.html'), 'leaderboards stay in Coach View, coach code only');
 });
 
-test('logo files exist and use only the approved palette', () => {
-  for (const f of ['gostar-arcade-logo.svg', 'gostar-arcade-mark.svg', 'gostar-arcade-concept-marquee.svg', 'gostar-arcade-logo-light.svg', 'gostar-arcade-logo-mono.svg', 'gostar-arcade-header-web.svg', 'gostar-arcade-logo-web.svg']) {
+test('brand assets: neon orbital star set exists and uses only the approved palette', () => {
+  const files = ['gostar-arcade-logo-master.svg', 'gostar-arcade-logo.svg', 'gostar-arcade-logo-transparent.svg', 'gostar-arcade-header.svg',
+    'gostar-arcade-centered.svg', 'gostar-arcade-mark.svg', 'gostar-arcade-app-icon.svg', 'favicon.svg', 'gostar-arcade-logo-mono-white.svg',
+    'gostar-arcade-logo-mono-navy.svg', 'gostar-arcade-logo-light.svg', 'social-banner-1500x500.svg', 'social-profile-1080.svg', 'gostar-arcade-intro.svg'];
+  const ok = ['#0B0F2A', '#FF2D9B', '#00DFFF', '#FFFFFF', '#FFD734', '#FF6FBE', '#D01377', '#00A9C9', '#E8B400'];
+  for (const f of files) {
     const s = read('brand/' + f);
-    const colors = new Set((s.match(/#[0-9A-Fa-f]{6}/g) || []).map((c) => c.toUpperCase()));
-    for (const c of colors) assert.ok(['#0B0F2A', '#FF2E88', '#22D3EE', '#FFD23F', '#FFFFFF'].includes(c), f + ' ' + c);
+    for (const c of new Set((s.match(/#[0-9A-Fa-f]{6}\b/g) || []).map((c) => c.toUpperCase()))) assert.ok(ok.includes(c), f + ' ' + c);
+    assert.ok(!/<text\b/.test(s), f + ': lettering must be outlines, not live text');
   }
+  for (const f of ['png/gostar-arcade-logo.png', 'png/app-icon-1024.png', 'png/apple-touch-icon.png', 'png/favicon-32.png', 'favicon.ico']) assert.ok(fs.existsSync(path.join(ROOT, 'brand', f)), f);
+  assert.ok(!fs.existsSync(path.join(ROOT, 'brand/make-logo.py')), 'the old pixel logo is retired');
+  assert.match(read('brand/gostar-arcade-intro.svg'), /prefers-reduced-motion/);
+});
+
+test('covers: one original cover per lobby game', () => {
+  const { A } = arcade();
+  for (const k of Object.keys(A.GAMES)) {
+    const s = read(A.GAMES[k].cover);
+    assert.match(s, /^<svg /); assert.match(s, /role="img"/);
+  }
+});
+
+test('every game page loads the brand layer and the domain move; the move is off until approved', () => {
+  const { A } = arcade();
+  for (const k of Object.keys(A.GAMES)) {
+    const p = read(A.GAMES[k].page);
+    assert.match(p, /<script src="arcade-brand\.js"><\/script>/, k);
+    assert.ok(p.indexOf('domain-move.js') < p.indexOf('arcade-records.js'), k + ': the move runs first');
+  }
+  assert.match(read('domain-move.js'), /active: false,/);
+  for (const f of ['index.html', 'dynamic-hub.html']) assert.match(read(f), /<script src="domain-move\.js"><\/script>/);
+});
+
+test('move page: accepts only fresh data, never overwrites, only continues to a page on this site', () => {
+  const html = read('move.html');
+  const code = html.slice(html.indexOf('(function () {'), html.lastIndexOf('})();') + 5);
+  function run(hash, existing = {}) {
+    const ls = Object.assign({}, existing), ss = {}; let went = null;
+    const mk = (o) => ({ getItem: (k) => (k in o ? o[k] : null), setItem: (k, v) => { o[k] = String(v) } });
+    const loc = { hash, pathname: '/move.html', replace: (u) => { went = u } };
+    new Function('location', 'localStorage', 'sessionStorage', 'history', 'atob', 'escape', code)(loc, mk(ls), mk(ss), { replaceState() {} }, (b) => Buffer.from(b, 'base64').toString('binary'), escape);
+    return { ls, ss, went };
+  }
+  const enc = (o) => Buffer.from(unescape(encodeURIComponent(JSON.stringify(o))), 'binary').toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const pack = { v: 1, t: Date.now(), l: { 'gostar-device-id': 'd-old', 'gym-player': 'Prueba', 'ga-records-v1': '{"total":9}' }, s: { 'dynamic-memory-gate-pass': '1' } };
+  let r = run('#d=' + enc(pack) + '&to=' + encodeURIComponent('/dynamic-hub.html'));
+  assert.equal(r.ls['gostar-device-id'], 'd-old'); assert.equal(r.ss['dynamic-memory-gate-pass'], '1'); assert.equal(r.went, '/dynamic-hub.html');
+  r = run('#d=' + enc(pack) + '&to=x', { 'gostar-device-id': 'd-new', 'ga-records-v1': '{"total":20}' });
+  assert.equal(r.ls['gostar-device-id'], 'd-new', 'an existing device id is never replaced');
+  assert.equal(r.ls['ga-records-v1'], '{"total":20}', 'the record with more play wins');
+  r = run('#d=' + enc(Object.assign({}, pack, { t: Date.now() - 10 * 60 * 1000 })) + '&to=' + encodeURIComponent('/vr-zona.html'));
+  assert.equal(r.ls['gostar-device-id'], undefined, 'stale links are ignored');
+  r = run('#d=' + enc(pack) + '&to=' + encodeURIComponent('https://evil.example/x'));
+  assert.equal(r.went, '/index.html', 'never continues to another site');
+  r = run('#d=' + enc(pack) + '&to=' + encodeURIComponent('//evil.example/x'));
+  assert.equal(r.went, '/index.html');
 });

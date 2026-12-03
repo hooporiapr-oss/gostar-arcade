@@ -15,21 +15,21 @@
 
   // The arcade's games: id → names, category, page, and how a run is scored.
   var GAMES = {
-    tempo:    { es: 'Tempo',       en: 'Tempo',       cat: 'speed',  page: 'vr-reaction-speed.html', metric: 'pts',
+    tempo:    { es: 'Tempo',       en: 'Tempo',       cat: 'speed',  page: 'vr-reaction-speed.html', cover: 'covers/tempo.svg', metric: 'pts',
                 d: { es: 'Toca o desliza a tu propio ritmo. Todo juego arranca a tu tempo.', en: 'Tap or swipe at your own beat. Every game starts at your tempo.' } },
-    reactific:{ es: 'Reactific',   en: 'Reactific',   cat: 'speed',  page: 'vr-reactific.html', metric: 'pts',
+    reactific:{ es: 'Reactific',   en: 'Reactific',   cat: 'speed',  page: 'vr-reactific.html', cover: 'covers/reactific.svg', metric: 'pts',
                 d: { es: 'Solo el rojo. Rápido y sin fallar.', en: 'Red only. Fast and clean.' } },
-    swipe:    { es: 'Swipe It',    en: 'Swipe It',    cat: 'speed',  page: 'vr-swipe-it.html', metric: 'hits',
+    swipe:    { es: 'Swipe It',    en: 'Swipe It',    cat: 'speed',  page: 'vr-swipe-it.html', cover: 'covers/swipe.svg', metric: 'hits',
                 d: { es: 'Una flecha destella: deslízala hacia donde apuntó.', en: 'An arrow flashes: swipe it the way it pointed.' } },
-    zona:     { es: 'Zona',        en: 'Zona',        cat: 'zones',  page: 'vr-zona.html', metric: 'hits',
+    zona:     { es: 'Zona',        en: 'Zona',        cat: 'zones',  page: 'vr-zona.html', cover: 'covers/zona.svg', metric: 'hits',
                 d: { es: 'La zona 2-1-2 se enciende a tu ritmo. Toca a tiempo.', en: 'The 2-1-2 zone lights up on your beat. Tap in time.' } },
-    zonaroja: { es: 'Zona Roja',   en: 'Zona Roja',   cat: 'zones',  page: 'vr-zona-roja.html', metric: 'hits',
+    zonaroja: { es: 'Zona Roja',   en: 'Zona Roja',   cat: 'zones',  page: 'vr-zona-roja.html', cover: 'covers/zonaroja.svg', metric: 'hits',
                 d: { es: 'Toca solo el rojo. Cualquier otro color te cuesta.', en: 'Tap only the red. Any other color costs you.' } },
-    encadena: { es: 'Encadena',    en: 'Encadena',    cat: 'chains', page: 'vr-encadena.html', metric: 'level',
+    encadena: { es: 'Encadena',    en: 'Encadena',    cat: 'chains', page: 'vr-encadena.html', cover: 'covers/encadena.svg', metric: 'level',
                 d: { es: 'Mira la cadena y repítela. Cada ronda suma uno.', en: 'Watch the chain, repeat it. Every round adds one.' } },
-    echo:     { es: 'Eco',         en: 'Echo',        cat: 'chains', page: 'dynamic-memory-recall.html', metric: 'level',
+    echo:     { es: 'Eco',         en: 'Echo',        cat: 'chains', page: 'dynamic-memory-recall.html', cover: 'covers/echo.svg', metric: 'level',
                 d: { es: 'Repite la secuencia. Cada nivel es más larga.', en: 'Repeat the sequence. Every level gets longer.' } },
-    flash:    { es: 'Flash Find',  en: 'Flash Find',  cat: 'chains', page: 'dynamic-memory-recognition.html', metric: 'level',
+    flash:    { es: 'Flash Find',  en: 'Flash Find',  cat: 'chains', page: 'dynamic-memory-recognition.html', cover: 'covers/flash.svg', metric: 'level',
                 d: { es: 'Encuentra lo que cambió antes que nadie.', en: 'Find what changed before anyone else.' } }
   };
   var CATS = {

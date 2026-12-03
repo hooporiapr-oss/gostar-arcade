@@ -1,34 +1,59 @@
-# Gostar Arcade — brand files
+# Gostar Arcade — brand guidelines
 
-Logo direction: **Pixel Star** (approved). Tagline: **PLAY. CHALLENGE. REPEAT.** (Spanish: JUEGA. RETA. REPITE.)
+Approved identity (December 3, 2026): **neon orbital star**. Domain: **gostararcade.com**.
+Tagline: **PLAY. CHALLENGE. REPEAT.** — Spanish: JUEGA. RETA. REPITE.
+
+The pixel-star logo is retired and must not be used.
+
+## The mark
+
+A neon magenta star, an electric cyan orbital ring passing behind the star at the top and in front of it at
+the bottom, a yellow gaming cross at the centre, and a white highlight on the top point. GOSTAR in white
+and ARCADE in cyan, set in a bold modern italic and converted to outlines.
+
+## Files
 
 | File | Use |
 | --- | --- |
-| gostar-arcade-logo.svg | Primary logo with tagline, on navy |
-| gostar-arcade-logo-web.svg | Same, transparent, for the website |
-| gostar-arcade-header-web.svg | Compact header lockup, transparent |
-| gostar-arcade-concept-marquee.svg | Centered lockup for banners and events |
-| gostar-arcade-mark.svg | App icon and favicon |
-| gostar-arcade-logo-light.svg | On white: documents and print |
-| gostar-arcade-logo-mono.svg | One colour: embroidery, stamps, single ink |
+| gostar-arcade-logo-master.svg | Clean vector master: no glow, transparent. Start every new layout from this. |
+| gostar-arcade-logo.svg | Primary horizontal logo with neon glow, on navy |
+| gostar-arcade-logo-transparent.svg | Primary horizontal with glow, transparent (dark backgrounds only) |
+| gostar-arcade-header.svg | Compact website header (no tagline) |
+| gostar-arcade-centered.svg / -dark / -light | Centered logo: transparent, on navy, on white |
+| gostar-arcade-logo-light.svg | Horizontal logo for white backgrounds (no glow) |
+| gostar-arcade-logo-mono-white.svg / -mono-navy.svg | One-colour versions: stamps, embroidery, single-ink print |
+| gostar-arcade-mark.svg / -mark-mono-white.svg | The star alone |
+| gostar-arcade-app-icon.svg | App icon (rounded square, cyan neon border) |
+| favicon.svg, favicon.ico | Browser tab icon (simplified for 16–32 px) |
+| gostar-arcade-intro.svg | Animated logo introduction (sign-in and loading screens); still with reduced motion |
+| social-profile-1080.svg | Social profile picture |
+| social-banner-1500x500.svg | Social header banner |
+| social-banner-youtube-2560x1440.svg | YouTube channel art (logo inside the centre safe area) |
+| png/ | PNG exports of the above, transparent where the SVG is: app icons 1024/512/192, apple-touch-icon 180, favicons 32/16 |
 
-All files are drawn from square pixels, so they stay sharp at any size and need no font.
-Regenerate them with `python3 make-logo.py` from this folder.
+Regenerate everything with `python3 make-brand.py --png` (and the game covers with `python3 ../covers/make-covers.py`).
+The lettering uses an open-licence font (fonts/, SIL Open Font License, see fonts/OFL.txt), converted to outlines.
 
-## Colours
+## Colour
 
 | Role | Hex |
 | --- | --- |
-| Night navy (background) | #0B0F2A |
-| Neon magenta (primary accent) | #FF2E88 |
-| Electric cyan (secondary accent) | #22D3EE |
-| Arcade yellow (scores, highlights) | #FFD23F |
-| White (text) | #FFFFFF |
+| Navy (backgrounds) | #0B0F2A |
+| Magenta (star, primary accent) | #FF2D9B |
+| Cyan (ring, ARCADE) | #00DFFF |
+| White (GOSTAR, text) | #FFFFFF |
+| Arcade yellow (cross, tagline, scores) | #FFD734 |
 
-## Rules
+Star body shading uses #FF6FBE → #D01377. On white backgrounds the ring uses #00A9C9 and the cross #E8B400
+for contrast.
 
+## Use
+
+- Neon glow only on screens. Print, embroidery and documents use the master, light or one-colour versions.
+- Keep clear space around the logo equal to the height of the yellow cross ×2.
+- Minimum sizes: horizontal logo 120 px wide; app icon / favicon from 16 px (use favicon.svg below 48 px).
+- Never stretch, recolour, outline, rotate, or put the glow logo on a light background.
+- Game covers: one per game, drawn from the game's real screen, star badge top-left, title in the brand italic.
 - Pure video games: no cognitive, clinical, therapy, rehabilitation or brain-training claims.
-- Spanish first, English always available.
-- Large tap targets; reduced motion respected; nothing flashes faster than three times a second.
-- Do not use other brands' colours (Ritnome, Naipes Boricuas) or names inside Gostar Arcade.
-- Keep clear space around the logo of at least the height of one star point.
+- Spanish first, English always available. Reduced motion respected; nothing flashes faster than three times a second.
+- Do not use other brands' colours or names inside Gostar Arcade (Ritnome's conga warm-up is credited to Ritnome).

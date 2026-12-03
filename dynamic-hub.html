@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script src="domain-move.js"></script>
 <script>
 // Signed in? The lobby opens only after an access code (index.html sets the pass).
 if (sessionStorage.getItem('dynamic-memory-gate-pass') !== '1') {
@@ -11,7 +12,8 @@ if (sessionStorage.getItem('dynamic-memory-gate-pass') !== '1') {
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <title>Gostar Arcade · Lobby</title>
 <meta name="theme-color" content="#0B0F2A">
-<link rel="icon" type="image/svg+xml" href="brand/gostar-arcade-mark.svg">
+<link rel="icon" type="image/svg+xml" href="brand/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="brand/png/apple-touch-icon.png">
 <link rel="stylesheet" href="arcade.css">
 <!-- The player: one name for every game (see jugador.js). Same settings as before the rebrand. -->
 <script>window.JUGADOR={modo:'hub',hub:'dynamic-hub.html',escuela:'hoop-school',categoria:'ritnome-category',tablas:['dynamic_memory_quarter_standings','hooporia_4qtr_standings']};</script>
@@ -20,20 +22,26 @@ if (sessionStorage.getItem('dynamic-memory-gate-pass') !== '1') {
 </head>
 <body class="ga">
 <header class="ga-top">
-  <img class="logo" src="brand/gostar-arcade-header-web.svg" alt="Gostar Arcade" width="186" height="92">
+  <img class="logo" src="brand/gostar-arcade-header.svg" alt="Gostar Arcade" width="160" height="40">
   <div class="sp"></div>
   <div class="ga-lang" role="group" aria-label="Idioma / Language">
     <button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button>
   </div>
+  <details class="ga-menu">
+    <summary aria-label="Menu">⋯</summary>
+    <div class="sheet">
+      <div class="who" id="schoolTag" hidden></div>
+      <button type="button" id="soundBtn" aria-pressed="false"></button>
+      <button type="button" id="switchProgramBtn" data-t="switch"></button>
+      <button type="button" id="exitHubBtn" data-t="exit"></button>
+    </div>
+  </details>
 </header>
 
 <main class="ga-wrap">
   <section class="ga-hero ga-in">
     <div class="ga-tag" data-t="tag"></div>
     <h1 data-t="h1" data-html="1"></h1>
-    <div class="ga-who"><span id="schoolTag" hidden></span>
-      <button class="ga-pill" type="button" id="switchProgramBtn" data-t="switch"></button>
-      <button class="ga-pill" type="button" id="exitHubBtn" data-t="exit"></button></div>
   </section>
 
   <section class="ga-stats ga-in" aria-label="Stats">
@@ -72,28 +80,43 @@ if (sessionStorage.getItem('dynamic-memory-gate-pass') !== '1') {
   var A = window.ARCADE;
   var T = {
     es: { tag:'JUEGA. RETA. REPITE.', h1:'Elige tu juego. <em>Supera tu récord.</em>', switch:'Cambiar código', exit:'Salir',
-          stGames:'Partidas', stBest:'Récords', stAch:'Logros', games:'Juegos', gamesNote:'8 juegos · 3 categorías', all:'Todos',
-          ach:'Logros', more:'Más', play:'Jugar', best:'Récord', noBest:'Sin récord aún', plays:'partidas', play1:'partida', level:'Nivel', pts:'pts',
+          soundOn:'Sonido: encendido', soundOff:'Sonido: apagado',
+          stGames:'Partidas', stBest:'Récords', stAch:'Logros', games:'Juegos', gamesNote:'8 juegos', all:'Todos',
+          ach:'Logros', more:'Más', play:'Jugar', best:'Récord', noBest:'¡Nuevo!', plays:'partidas', play1:'partida', level:'Nivel', pts:'pts',
           lbH:'Tablas de posiciones', lbP:'Las tablas del programa están en Coach View y se abren con el código del coach. En la pantalla del jugador solo aparecen sus propios récords.', lbA:'Abrir Coach View',
-          wuH:'Calentamiento de conga', wuP:'Las congas de Ritnome a tu propio ritmo. Sube o baja el tempo antes de jugar.', wuA:'Abrir calentamiento',
+          wuH:'Calentamiento de conga · Ritnome', wuP:'Las congas de Ritnome a tu propio ritmo antes de jugar.', wuA:'Abrir calentamiento',
           foot:'Gostar Arcade · un estudio de Gostar Digital LLC', switchQ:'¿Cambiar a otra escuela o código? Necesitarás un código nuevo para volver a entrar.' },
     en: { tag:'PLAY. CHALLENGE. REPEAT.', h1:'Pick your game. <em>Beat your best.</em>', switch:'Switch code', exit:'Exit',
-          stGames:'Games played', stBest:'Personal bests', stAch:'Achievements', games:'Games', gamesNote:'8 games · 3 categories', all:'All',
-          ach:'Achievements', more:'More', play:'Play', best:'Best', noBest:'No best yet', plays:'plays', play1:'play', level:'Level', pts:'pts',
+          soundOn:'Sound: on', soundOff:'Sound: off',
+          stGames:'Games', stBest:'Bests', stAch:'Achievements', games:'Games', gamesNote:'8 games', all:'All',
+          ach:'Achievements', more:'More', play:'Play', best:'Best', noBest:'New!', plays:'plays', play1:'play', level:'Level', pts:'pts',
           lbH:'Leaderboards', lbP:'Program leaderboards live in Coach View and open with a coach code. Players only see their own bests.', lbA:'Open Coach View',
-          wuH:'Conga warm-up', wuP:'Ritnome congas at your own beat. Raise or lower the tempo before you play.', wuA:'Open warm-up',
+          wuH:'Conga warm-up · Ritnome', wuP:'Ritnome congas at your own beat before you play.', wuA:'Open warm-up',
           foot:'Gostar Arcade · a Gostar Digital LLC studio', switchQ:'Switch to a new school or code? You will need a new access code to get back in.' }
   };
   function lang(){ try { return localStorage.getItem('rs-lang') === 'en' ? 'en' : 'es' } catch(e){ return 'es' } }
   function t(k){ return T[lang()][k] }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c] }) }
   var cat = 'all';
+
+  /* Optional sound: a short arcade blip on hover and tap. Off until the player turns it on. */
+  var sound = false; try { sound = localStorage.getItem('ga-sound') === '1' } catch(e){}
+  var ac = null;
+  function blip(f, dur){
+    if (!sound) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      var o = ac.createOscillator(), g = ac.createGain(); o.type = 'square'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.04, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + dur);
+      o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + dur);
+    } catch(e){}
+  }
 
   function bestText(g, rec){
     if (!rec || !rec.plays) return '<span class="ga-best none">' + t('noBest') + '</span>';
     var v = g.metric === 'level' ? t('level') + ' ' + rec.best : rec.best + ' ' + t('pts');
-    return '<span class="ga-best">' + t('best') + ': ' + v + ' · ' + rec.plays + ' ' + t(rec.plays === 1 ? 'play1' : 'plays') + '</span>';
+    return '<span class="ga-best">' + t('best') + ': ' + v + '<br>' + rec.plays + ' ' + t(rec.plays === 1 ? 'play1' : 'plays') + '</span>';
   }
-  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c] }) }
 
   function render(){
     var L = lang(); document.documentElement.lang = L;
@@ -101,31 +124,32 @@ if (sessionStorage.getItem('dynamic-memory-gate-pass') !== '1') {
       var v = t(el.getAttribute('data-t')); if (el.getAttribute('data-html')) el.innerHTML = v; else el.textContent = v;
     });
     [].forEach.call(document.querySelectorAll('[data-lang]'), function(b){ b.setAttribute('aria-pressed', String(b.dataset.lang === L)) });
+    var sb = document.getElementById('soundBtn'); sb.textContent = t(sound ? 'soundOn' : 'soundOff'); sb.setAttribute('aria-pressed', String(sound));
 
     var r = A.records(), games = r.games || {};
-    // category tabs
     var tabs = document.getElementById('tabs'); tabs.innerHTML = '';
     [['all', t('all')]].concat(Object.keys(A.CATS).map(function(k){ return [k, A.CATS[k][L]] })).forEach(function(c){
       var b = document.createElement('button'); b.type = 'button'; b.textContent = c[1]; b.setAttribute('aria-pressed', String(cat === c[0]));
-      b.onclick = function(){ cat = c[0]; render() }; tabs.appendChild(b);
+      b.onclick = function(){ cat = c[0]; blip(660, .06); render() }; tabs.appendChild(b);
     });
-    // game tiles
     var grid = document.getElementById('grid'); grid.innerHTML = '';
     Object.keys(A.GAMES).forEach(function(id){
       var g = A.GAMES[id]; if (cat !== 'all' && g.cat !== cat) return;
       var a = document.createElement('a'); a.className = 'ga-game ga-in'; a.href = g.page; a.dataset.cat = g.cat; a.dataset.game = id;
-      a.innerHTML = '<span class="cat">' + esc(A.CATS[g.cat][L]) + '</span><h3>' + esc(g[L]) + '</h3><p>' + esc(g.d[L]) + '</p>' +
-        '<div class="row">' + bestText(g, games[id]) + '<span class="ga-play">' + t('play') + '</span></div>';
+      a.setAttribute('aria-label', g[L] + ' — ' + g.d[L]);
+      a.innerHTML = '<div class="ga-cover"><img src="' + g.cover + '" alt="" width="320" height="200" loading="lazy"></div>' +
+        '<h3 class="sr">' + esc(g[L]) + '</h3>' +
+        '<div class="meta">' + bestText(g, games[id]) + '<span class="ga-play">' + t('play') + '</span></div>';
+      a.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse') blip(880, .05) });
+      a.addEventListener('click', function(){ blip(1320, .09) });
       grid.appendChild(a);
     });
-    // stats
     var ids = Object.keys(games).filter(function(k){ return A.GAMES[k] });
     document.getElementById('stGames').textContent = String(r.total || 0);
     document.getElementById('stBest').textContent = String(ids.filter(function(k){ return games[k].best > 0 }).length);
     var on = A.unlocked();
     document.getElementById('stAch').textContent = on.length + '/' + A.ACH.length;
     document.getElementById('achCount').textContent = on.length + ' / ' + A.ACH.length;
-    // achievements
     var ach = document.getElementById('ach'); ach.innerHTML = '';
     A.ACH.forEach(function(x){
       var d = document.createElement('div'); var got = on.indexOf(x.id) >= 0;
@@ -139,12 +163,13 @@ if (sessionStorage.getItem('dynamic-memory-gate-pass') !== '1') {
   [].forEach.call(document.querySelectorAll('[data-lang]'), function(b){
     b.addEventListener('click', function(){ try { localStorage.setItem('rs-lang', b.dataset.lang) } catch(e){} render() });
   });
+  document.getElementById('soundBtn').addEventListener('click', function(){
+    sound = !sound; try { localStorage.setItem('ga-sound', sound ? '1' : '0') } catch(e){} render(); blip(990, .08);
+  });
 
-  // Whose access this is — useful on a shared classroom device.
   var school = sessionStorage.getItem('hoop-school');
   if (school) { var c = sessionStorage.getItem('ritnome-category'); var st = document.getElementById('schoolTag'); st.textContent = '🏫 ' + school + (c ? ' · ' + c : ''); st.hidden = false }
 
-  // Exit clears every pass, so the next visit needs the access code again.
   function clearAccess(){
     ['dynamic-memory-gate-pass','dynamic-memory-standings-gate-pass','ritnome-gate-pass','ritnome-standings-gate-pass',
      'hoop-license','ritnome-license','hoop-school','ritnome-school'].forEach(function(k){ sessionStorage.removeItem(k) });
@@ -155,7 +180,6 @@ if (sessionStorage.getItem('dynamic-memory-gate-pass') !== '1') {
   });
 
   render();
-  // Coming back from a game (back button / bfcache): show the newest records.
   addEventListener('pageshow', render);
 })();
 </script>

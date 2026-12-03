@@ -6,7 +6,7 @@
    ══════════════════════════════════════════════════════════════════ */
 :root{
   --navy:#0B0F2A; --navy2:#121840; --navy3:#1B2358;
-  --mag:#FF2E88; --cyan:#22D3EE; --yel:#FFD23F; --white:#FFFFFF;
+  --mag:#FF2D9B; --cyan:#00DFFF; --yel:#FFD734; --white:#FFFFFF;
   --muted:#A9B1D6; --line:rgba(255,255,255,.12);
   --c-speed:#FFD23F; --c-zones:#22D3EE; --c-chains:#FF2E88;
   --r:18px;
@@ -16,8 +16,8 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{background:var(--navy);color:var(--white);font-family:var(--font);-webkit-font-smoothing:antialiased}
 body.ga{min-height:100vh;background:
-  radial-gradient(ellipse 80% 50% at 50% -10%,rgba(255,46,136,.22),transparent 70%),
-  radial-gradient(ellipse 60% 40% at 100% 100%,rgba(34,211,238,.14),transparent 70%),
+  radial-gradient(ellipse 80% 50% at 50% -10%,rgba(255,45,155,.22),transparent 70%),
+  radial-gradient(ellipse 60% 40% at 100% 100%,rgba(0,223,255,.14),transparent 70%),
   var(--navy)}
 body.ga::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
   background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
@@ -88,7 +88,7 @@ button{font:inherit}
   background:rgba(255,255,255,.06);color:var(--muted);border:1px dashed var(--line)}
 .ga-badge b{display:block;font-size:.86rem}
 .ga-badge small{display:block;font-size:.72rem;color:var(--muted);line-height:1.3}
-.ga-badge.on i{background:var(--yel);color:var(--navy);border:0;box-shadow:0 0 18px rgba(255,210,63,.5)}
+.ga-badge.on i{background:var(--yel);color:var(--navy);border:0;box-shadow:0 0 18px rgba(255,215,52,.5)}
 .ga-badge:not(.on){opacity:.7}
 
 /* leaderboard + extra cards */
@@ -116,10 +116,76 @@ button{font:inherit}
 .ga-gate .logo{width:min(320px,80vw);height:auto;margin:0 auto}
 .ga-gate input{width:100%;min-height:58px;padding:0 16px;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.06);color:var(--white);
   font-size:1.25rem;font-weight:900;letter-spacing:.12em;text-align:center;text-transform:uppercase}
-.ga-gate input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 24px rgba(34,211,238,.35)}
+.ga-gate input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 24px rgba(0,223,255,.35)}
 .ga-gate .go{min-height:58px;border-radius:14px;border:0;background:var(--mag);color:var(--white);font-size:1.1rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 30px -8px var(--mag)}
 .ga-gate .go:disabled{opacity:.6}
 .ga-gate .err{min-height:1.4em;font-size:.92rem}
 .ga-gate .note{color:var(--muted);font-size:.85rem;line-height:1.5}
 .shake{animation:gaShake .4s}
 @keyframes gaShake{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* ══ Lobby v2: arcade floor ══════════════════════════════════════════ */
+.ga-top{padding:8px 12px;gap:8px}
+.ga-top .logo{height:40px}
+.ga-menu{position:relative}
+.ga-menu summary{list-style:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(255,255,255,.05);cursor:pointer;font-size:1.3rem;line-height:1}
+.ga-menu summary::-webkit-details-marker{display:none}
+.ga-menu[open] summary{border-color:var(--cyan);color:var(--cyan)}
+.ga-menu .sheet{position:absolute;right:0;top:52px;min-width:240px;padding:8px;border-radius:16px;background:var(--navy2);border:1px solid var(--line);
+  box-shadow:0 20px 50px rgba(0,0,0,.5);display:grid;gap:6px;z-index:40}
+.ga-menu .sheet .who{padding:8px 10px;color:var(--muted);font-size:.85rem}
+.ga-menu .sheet button{min-height:44px;text-align:left;padding:0 12px;border-radius:10px;border:0;background:rgba(255,255,255,.05);color:var(--white);font-weight:800;cursor:pointer}
+.ga-menu .sheet button[aria-pressed="true"]{background:rgba(0,223,255,.15);color:var(--cyan)}
+
+.ga-wrap{padding:10px 12px 40px}
+.ga-hero{padding:8px 0 2px;gap:4px}
+.ga-hero h1{font-size:clamp(1.35rem,5.4vw,2.4rem)}
+.ga-tag{font-size:clamp(.7rem,2.4vw,.95rem);letter-spacing:.26em}
+.ga-stats{grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 0}
+.ga-stat{padding:8px 6px;display:flex;align-items:baseline;justify-content:center;gap:6px;flex-wrap:wrap}
+.ga-stat b{display:inline;font-size:clamp(1.05rem,4.6vw,1.6rem)}
+.ga-stat span{font-size:.62rem;letter-spacing:.1em}
+.ga-h2{margin:18px 0 8px}
+.ga-h2 h2{font-size:1rem}
+
+/* category tabs: always fully visible — four equal buttons, no sideways scrolling */
+.ga-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;overflow:visible}
+.ga-tabs button{min-height:40px;padding:0 4px;font-size:.7rem;letter-spacing:.04em}
+
+/* game tiles with covers */
+.ga-grid{grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+@media (min-width:720px){.ga-grid{grid-template-columns:repeat(4,1fr);gap:14px}}
+.ga-game{min-height:0;padding:0;gap:0;border-radius:16px;transform-style:preserve-3d;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.ga-game::after{display:none}
+.ga-cover{position:relative;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line)}
+.ga-cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.ga-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);
+  transform:translateX(-120%);transition:transform .6s ease}
+.ga-game:hover .ga-cover::after,.ga-game:focus-visible .ga-cover::after{transform:translateX(120%)}
+.ga-game:hover .ga-cover img,.ga-game:focus-visible .ga-cover img{transform:scale(1.05)}
+.ga-game:hover,.ga-game:focus-visible{transform:translateY(-4px);border-color:var(--c);box-shadow:0 14px 34px -12px var(--c),0 0 0 1px var(--c)}
+.ga-game:active{transform:scale(.97)}
+.ga-game .meta{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px}
+.ga-game .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ga-game .ga-best{font-size:.72rem;line-height:1.2}
+.ga-game .ga-play{min-height:32px;padding:0 12px;border-radius:10px;font-size:.7rem}
+.ga-game .badge-new{position:absolute;top:8px;right:8px;padding:3px 8px;border-radius:999px;background:var(--yel);color:var(--navy);font-size:.62rem;font-weight:900;letter-spacing:.08em}
+.ga-game[data-cat="speed"]{--c:var(--c-speed)}
+/* gentle idle float on covers (off with reduced motion) */
+@keyframes gaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.ga-game:nth-child(odd) .ga-cover img{animation:gaFloat 5s ease-in-out infinite}
+.ga-game:nth-child(even) .ga-cover img{animation:gaFloat 5s ease-in-out 2.5s infinite}
+.ga-game:hover .ga-cover img{animation:none}
+
+/* achievements: compact two-column on phones */
+.ga-ach{grid-template-columns:repeat(2,1fr);gap:8px}
+@media (min-width:720px){.ga-ach{grid-template-columns:repeat(4,1fr)}}
+.ga-badge{padding:8px}
+.ga-badge i{flex-basis:34px;height:34px;font-size:.8rem}
+.ga-badge b{font-size:.78rem}
+.ga-badge small{font-size:.66rem}
+
+/* high contrast preference */
+@media (prefers-contrast:more){:root{--muted:#dfe4ff;--line:rgba(255,255,255,.45)}.ga-game{border-width:2px}}

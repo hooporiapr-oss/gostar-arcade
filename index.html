@@ -1,17 +1,19 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script src="domain-move.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <title>Gostar Arcade · Sign in</title>
 <meta name="theme-color" content="#0B0F2A">
-<link rel="icon" type="image/svg+xml" href="brand/gostar-arcade-mark.svg">
+<link rel="icon" type="image/svg+xml" href="brand/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="brand/png/apple-touch-icon.png">
 <link rel="stylesheet" href="arcade.css">
 </head>
 <body class="ga">
 <main class="ga-gate">
   <div class="box ga-in">
-    <img class="logo" src="brand/gostar-arcade-logo-web.svg" alt="Gostar Arcade — Play. Challenge. Repeat." width="320" height="220">
+    <img class="logo" src="brand/gostar-arcade-intro.svg" alt="Gostar Arcade — Play. Challenge. Repeat." width="320" height="300">
     <label for="gate-code" class="note" id="gate-label">Escribe tu código de acceso · Enter your access code</label>
     <input id="gate-code" maxlength="12" placeholder="• • • •" autocomplete="off" autocapitalize="characters" spellcheck="false" onkeydown="if(event.key==='Enter')tryEnter()">
     <button class="go" id="gate-btn" type="button" onclick="tryEnter()">Jugar · Play →</button>
