@@ -4,6 +4,7 @@
 <script src="domain-move.js"></script>
 <script src="arcade-records.js"></script>
 <script src="arcade-brand.js"></script>
+<script src="quick-play.js"></script>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -203,7 +204,7 @@ function show(id){['intro','play','end'].forEach(function(s){$(s).hidden=(s!==id
 function rsKey(x){return 'rv-rs-bpm:'+String(x||'').trim().toLowerCase()}
 function freeKey(x){return 'rv-free-bpm:'+String(x||'').trim().toLowerCase()}
 // Gostar Arcade keeps the tap Reaction Speed: its Free Tap comes first there; vreaction.com: the new Reaction Speed first
-function savedBPM(x){try{var a=localStorage.getItem(rsKey(x)),b=localStorage.getItem(freeKey(x));if(MOVIL.mode==='gym'){var t=a;a=b;b=t}var v=parseInt(a,10);if(v>0)return v;v=parseInt(b,10);return isNaN(v)?0:v}catch(e){return 0}}
+function savedBPM(x){var q=window.gaQuick&&gaQuick();if(q)return q;try{var a=localStorage.getItem(rsKey(x)),b=localStorage.getItem(freeKey(x));if(MOVIL.mode==='gym'){var t=a;a=b;b=t}var v=parseInt(a,10);if(v>0)return v;v=parseInt(b,10);return isNaN(v)?0:v}catch(e){return 0}}
 var asked={}, touched=false;
 function askBest(x){
   var k=String(x||'').trim().toLowerCase(); if(!k||asked[k])return; asked[k]=1;

@@ -73,7 +73,9 @@ function deviceId(){
   var id = null;
   try { id = localStorage.getItem('gostar-device-id'); } catch(e){}
   if (!id){
-    id = 'd-' + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+    // new devices only: 128 random bits from the browser's secure generator (existing ids are kept as they are)
+    try { var r = new Uint8Array(16); crypto.getRandomValues(r); id = 'd-' + Array.prototype.map.call(r, function(x){ return ('0' + x.toString(16)).slice(-2) }).join(''); }
+    catch(e){ id = 'd-' + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2); }
     try { localStorage.setItem('gostar-device-id', id); } catch(e){}
   }
   return id;

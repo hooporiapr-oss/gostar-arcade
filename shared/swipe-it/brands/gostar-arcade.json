@@ -7,5 +7,10 @@
   "hubEn": "← LOBBY",
   "hubEs": "← INICIO",
   "instPreset": "",
-  "flags": { "arcadeHead": true, "comfort": false, "institutional": false }
+  "flags": {
+    "arcadeHead": true,
+    "comfort": false,
+    "institutional": false
+  },
+  "quickHook": "var q=window.gaQuick&&gaQuick();if(q)return q;"
 }

@@ -7,5 +7,10 @@
   "hubEn": "← THE HUB",
   "hubEs": "← EL HUB",
   "instPreset": "if(MOVIL.inst)return 60; /* institutional senior preset: 60 BPM, adjustable */ ",
-  "flags": { "arcadeHead": false, "comfort": true, "institutional": true }
+  "flags": {
+    "arcadeHead": false,
+    "comfort": true,
+    "institutional": true
+  },
+  "quickHook": ""
 }
